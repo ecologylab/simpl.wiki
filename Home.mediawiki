@@ -1,7 +1,12 @@
 ==Introduction== 
 
+
 ==Motivation==
 
+
+
+==Tutorials==
+We've created a set of tutorials on S.IM.PL. (And we are also in the process of writing some more comprehensive tutorials covering how to reimplement S.IM.PL in other languages!) A full list of those tutorials can be found on the [[Tutorials]] page. If you're looking for a straightforward introduction to S.IM.PL, you can work your way through the [[Tutorial:-Monomorphic-Java| this Java Tutorial.]] 
 
 ==Implementations== 
 S.IM.PL has been implemented in the following languages. If you have created an implementation, feel free to share the link with us and we'll place it here! If you are interested in implementing S.IM.PL, peruse some of our documentation and feel free to contact us! 
