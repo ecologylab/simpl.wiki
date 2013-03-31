@@ -5,13 +5,11 @@ This page contains an index of different tutorials that explain and demonstrate 
 
 
 ==Java Tutorials==
-[[Tutorial:-Monomorphic-Java]]
-[[Tutorial:-Polymorphic-Java]] 
+[[Tutorial:-Monomorphic-Java | Introduction: Monomorphic Java]] - This tutorial introduces you to the basics of S.IM.PL on Java. It will introduce you to DBAL annotations, Simpl Types Scopes, and the general de/serialization work flows in java. 
+
+[[Tutorial:-Polymorphic-Java | Polymorphic Java]] - S.IM.PL natively supports de/serialization of polymoprhic types! This tutorial explains the polymorphic data support with an example in Java.  
 
 ==C# Tutorials==
-[[Tutorial:-Monomorphic-CSharp]]
-[[Tutorial:-Polymorphic-CSharp]]
+[[Tutorial:-Monomorphic-CSharp | Introduction: Monomorphic C#]] - This tutorial introduces you to the basics of S.IM.PL on C#. It will introduce you to DBAL annotations, Simpl Types Scopes, and the general de/serialization work flows in C#. 
 
-==Objective C Tutorials==
-[[Tutorial:-Monomorphic-Objective-C]]
-[[Tutorial:-Polymorphic-Objective-C]]
+[[Tutorial:-Polymorphic-CSharp | Polymorphic C#]] S.IM.PL natively supports de/serialization of polymoprhic types! This tutorial explains the polymorphic data support with an example in C#.  
