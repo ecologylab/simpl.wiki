@@ -194,6 +194,6 @@ With this tutorial, you've learned about the core of S.IM.PL and how it progress
 
 Further reading
 ===
-You can read a code sample that implements the different parts of this tutorial at https://github.com/ecologylab/simplJava/blob/master/simplTests/test/simpl/tutorials/java/serializeBookDescriptor.java  Feel free to step through the code to get a better idea of how it all works! 
+You can read a code sample that implements the different parts of this tutorial at https://github.com/ecologylab/simplJava/blob/master/simplTests/test/simpl/tutorials/java/serializeBookDescriptor.java  You can work with the code by setting up a development environment (https://github.com/ecologylab/simpl/wiki/Check-out-code-and-set-up-development-environment). Feel free to step through the code to get a better idea of how it all works! 
 
 More tutorials can be found on the Tutorials page on the wiki. If you have any other questions, don't hesitate to contact us!
