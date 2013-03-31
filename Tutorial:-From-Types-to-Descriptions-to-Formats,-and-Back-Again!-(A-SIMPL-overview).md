@@ -82,7 +82,14 @@ S.IM.PL's "cross-language type system" helps make mappings between different lan
 
 Descriptions are similar to classes such as Java's `Class` and `Field` or C#'s `Type` and `FieldInfo`. (In fact, in C# and Java, descriptions are often simply derived from these types). The crucial difference is that descriptions can be serialized from language to language and that descriptions contain all of the relevant type information needed to map data across programming languages. 
 
+You can obtain ClassDescriptors (which describe all of the fields and aspects of a given class) with the following code: 
+```java
+ClassDescriptor book_descriptor = ClassDescriptors.getClassDescriptor(Book.class); 
+```
 
+As an exercise, try getting a class descriptor and looking at the sorts of data they contain! 
+
+Descriptors are a core feature of S.IM.PL: They guide the serialization and deserialization process and enable translations of object representations across languages. Remembering this while working with (or even reimplementing) S.IM.PL will prove immensely helpful. 
 
 Serializing a Book
 ===
