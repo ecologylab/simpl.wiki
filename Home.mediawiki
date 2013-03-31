@@ -40,9 +40,9 @@ Here is a brief list of projects that S.IM.PL has been used on:
 If you have written a project that uses S.IM.PL, feel free to contact us and we'll add it to the list!
 
 ==Getting Started==
-To get started, [[Check out code and set up development environment | Check out code and set up a development environment.]] and then browse through some of our [[Tutorials]]
+To get started, [[Check out code and set up development environment | Check out code and set up a development environment.]] and then work through a introductory overview and tutorial about S.IM.PL  [[https://github.com/ecologylab/simpl/wiki/Tutorial:-From-Types-to-Descriptions-to-Formats,-and-Back-Again!-(A-SIMPL-overview) | here.]]
 
-We've created a set of tutorials on S.IM.PL. (And we are also in the process of writing some more comprehensive tutorials covering how to reimplement S.IM.PL in other languages!) A full list of those tutorials can be found on the [[Tutorials]] page. If you're looking for a straightforward introduction to S.IM.PL, you can work your way through the [[Tutorial:-Monomorphic-Java]]. 
+We are in the process of writing more detailed tutorials about S.IM.PL (both about using and reimplementing it!) If you have any general questions that haven't been answered by the Overview, consider browsing our [[Tutorials]]. If that hasn't solved your problems or answered your questions, [[Contact us]] and we'll write up a tutorial just for you! (Chances are, other people have the same questions!) 
 
 ==Implementations== 
 S.IM.PL has been implemented in the following languages. If you have created an implementation, feel free to share the link with us and we'll place it here! If you are interested in implementing S.IM.PL, peruse some of our documentation and feel free to contact us! 
