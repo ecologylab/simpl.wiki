@@ -36,4 +36,4 @@ fatal: https://github.com/ecologylab/simpljava.git/info/refs?service=git-upload-
 
 6. If you don't have the Android development tools, feel free to close the simplAndroidSpecifics project. 
 
-7.  At this point, you've successfully set up your development environment in Java! Feel free to move onto the Tutorials or just try hacking away on S.IM.PL!
+7.  At this point, you've successfully set up your development environment in Java! Feel free to move onto the Tutorials (https://github.com/ecologylab/simpl/wiki/Tutorials) or just try hacking away on S.IM.PL!
