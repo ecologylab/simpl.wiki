@@ -1,8 +1,8 @@
 ==Introduction== 
-S.IM.PL is a software architecture and a cross-language type system that aims to improve the transmission of data and data structures across language, format, and plaform borders. S.IM.PL stands for Support for Information Mapping between Programming Languages. Our research lab has heavily relied upon S.IM.PL as a foundational data layer, which has eased some design problems and allowed us to develop software such as BigSemantics. The use of a cross language type system (S.IM.PL) has
+S.IM.PL is a software architecture and a cross-language type system that aims to improve the transmission of data and data structures across language, format, and platform borders. S.IM.PL stands for Support for Information Mapping between Programming Languages. Our research lab has heavily relied upon S.IM.PL as a foundational data layer, which has eased some design problems and allowed us to develop software such as BigSemantics. The use of a cross language type system (S.IM.PL) has
 allowed us to spend less time focusing on format-related boilerplate code to support our data structures and more time focusing on application code. 
 
-S.IM.PL is different from many serialization frameworks because it natively supports graphs and cycles in data. Many JSON and XML serialiation frameworks cannot handle such data structures, which requires designers to add additional boilerplate code to serialize their data. Supporting cyclic data means that very little modification needs to be done to data structures to support de/serialization. (At the moment, data structures need to be annotated in a target language; future
+S.IM.PL is different from many serialization frameworks because it natively supports graphs and cycles in data. Many JSON and XML serialization frameworks cannot handle such data structures, which requires designers to add additional boilerplate code to serialize their data. Supporting cyclic data means that very little modification needs to be done to data structures to support de/serialization. (At the moment, data structures need to be annotated in a target language; future
 work will eliminate this requirement and replace it with a description language) 
 
 S.IM.PL also aims to support more formats than most other serialization frameworks. Its architecture is designed in such a way that new formats can be added as needed, without the need to resolve some of the more complicated logic underneath the type system. Any application that uses S.IM.PL can access all of the formats supported by that S.IM.PL implementation! 
@@ -12,12 +12,32 @@ S.IM.PL also facilitates cross-language translation of data structures. For exam
 Overall, S.IM.PL aims to simplify many development tasks which are tedious and time consuming. Instead of focusing on writing serialization code, you can focus on writing more exciting application code. And, in the future, when you decide to port your application to another language, you can do it just as easily as recompiling your data structures! S.IM.PL also makes interoperability between programming languages that support nearly painless!
 
 ==Scenarios==
+S.IM.PL has a wide array of different use cases. In general, it functions superbly as a foundational data layer for your applications. Here are a few ways that you can use it: 
 
-
-
-
+* As a quick and simple mapping between serialized data and your objects
+* For multiple format support for applications
+* To provide the foundation for complicated "data semantics" applications
+* As a base data-layer for web services
+* To improve communication between multiple applications in a distributed system
+* To foster integration between your application and applications written in different programming languages
+* To abstract away programming languages and focus on a strongly-typed service abstraction 
+* ... The list goes on! 
 
 If this project seems appealing to you, you should consider [[Getting Involved]]. We can always use more developers.
+
+==Projects Using S.IM.PL==
+Here is a brief list of projects that S.IM.PL has been used on:
+
+* BigSemantics [https://github.com/ecologylab/bigsemantics/wiki (Wiki)] is a free and open source language and software architecture for defining, extracting, manipulating, exchanging, and presenting rich semantic data across applications. BigSemantics is a great example of how to leverage S.IM.PL to design applications. It uses S.IM.PL for:
+** The data-layer for its metadata representations
+** The interpreter for its Meta-metadata language
+** The foundation for its semantic service
+** The translator to cross-compile metadata objects into many programming languages. 
+* InfoComposer [http://ecologylab.net/infocomposer/index.html (Website)] A tool designed to help people compose information in a "composition" space. 
+* Combinformation [http://ecologylab.net/old/index.html (Website)] An agent-supported curation tool to help users come up with ideas from the web. 
+* Trans-Surface Interaction: All of our trans-surface interaction work leverages S.IM.PL as a data layer to communicate between Android/iOS devices and servers. [http://ecologylab.net/research/sensoryInterfaces.html A brief description can be found here] or in [http://ecologylab.net/research/publications/kerneHamiltonToupsTransSurfaceCBDcscw2012.pdf this paper].
+
+If you have written a project that uses S.IM.PL, feel free to contact us and we'll add it to the list!
 
 ==Tutorials==
 We've created a set of tutorials on S.IM.PL. (And we are also in the process of writing some more comprehensive tutorials covering how to reimplement S.IM.PL in other languages!) A full list of those tutorials can be found on the [[Tutorials]] page. If you're looking for a straightforward introduction to S.IM.PL, you can work your way through the [[Tutorial:-Monomorphic-Java]]. 
