@@ -1,3 +1,11 @@
+Getting Started:
+===
+
+Introduction
+Java Annotated Classes
+Translation Scopes
+Translating XML
+
 Introduction
 ===
 
