@@ -2,7 +2,7 @@ Overview
 ===
 This tutorial will guide you through the entirety of S.IM.PL at a very high level. It will start with a humble data class and will cover annotating and describing the class. Once that is done, it will discuss how to serialize the class to different formats. Finally, it will cover how to deserialize S.IM.PL data. 
 
-A Data Type
+A Book Data Type
 ===
 
 Let's suppose that we have a very basic type that represents a book. In Java, we may represent this type like so:
@@ -75,4 +75,20 @@ public class Book
 /** Getters and setters elided for brevity */ 
 }
 ```
+
+Describing a Book
+===
+S.IM.PL's "cross-language type system" helps make mappings between different languages onto one common set of types. (For more on the Cross-Language Type System and how it maps between languages, see some additional tutorials.) We call the representations of type information in S.IM.PL "Descriptions," because they _describe_ all of the relevant type information for data objects. 
+
+Descriptions are similar to classes such as Java's `Class` and `Field` or C#'s `Type` and `FieldInfo`. (In fact, in C# and Java, descriptions are often simply derived from these types). The crucial difference is that descriptions can be serialized from language to language and that descriptions contain all of the relevant type information needed to map data across programming languages. 
+
+
+
+Serializing a Book
+===
+
+
+Deserializing a Book
+===
+
 
