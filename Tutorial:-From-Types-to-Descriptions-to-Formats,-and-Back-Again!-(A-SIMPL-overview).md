@@ -163,9 +163,7 @@ Creating a SimplTypesScope to deserialize our book looks like so, in Java:
 
 Once we have a SimplTypesScope, we can go ahead and deserialize our data. Deserialization can work on many different sources, such as files or input streams... we'll just deserialize a String:
 
-```java
-	String jsonBook = "{\"book\":{\"title\":\"Working Effectively with Legacy Code\",\"author_name\":\"Michael Feathers\",\"book_number\":\"1337\"}}";
-		
+```java		
 	Object result = book_example_sts.deserialize(jsonBook, new TranslationContext(), StringFormat.JSON);
 ```
 
