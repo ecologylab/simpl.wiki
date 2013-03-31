@@ -93,9 +93,52 @@ Descriptors are a core feature of S.IM.PL: They guide the serialization and dese
 
 Serializing a Book
 ===
+We can serialize a book object in as many different formats as are supported by our S.IM.PL implementation. 
 
+Suppose we have an instance of a book object, initialized below: 
+
+```java
+	Book abook = new Book();
+	// Here's an instance of our type to serialize. 
+	
+	abook.setAuthorName("Michael Feathers");
+	abook.setBookId(1337);
+	abook.setTitle("Working Effectively with Legacy Code");
+	// S.IM.PL serialized objects don't have to be JavaBeans;
+	// They can just be POJO's too! 
+```
+
+To S.IM.PL serialize this object, we simply call `SimplTypesScope.serialize()`! 
+
+To serialize to JSON:
+```java
+        // Serialize to JSON
+	String jsonResult = SimplTypesScope.serialize(abook, StringFormat.JSON).toString();
+```
+
+or, XML:
+```java
+        // Serialize to XML
+	// (Just change the StringFormat parameter!) 
+	String xmlResult = SimplTypesScope.serialize(abook, StringFormat.XML).toString();
+```
+
+As you may notice, all we changed was the StringFormat to change the format of serialization. There are a large number of ways that we can serialize objects... We can serialize them to a file, an output stream, and appendable, etc. This is the simplest! 
+
+Our serialized representations for the book would look like the following: 
+JSON:
+```json
+{"book":{"title":"Working Effectively with Legacy Code","author_name":"Michael Feathers","book_number":"1337"}}
+```
+XML:
+```xml
+<book title="Working Effectively with Legacy Code" author_name="Michael Feathers" book_number="1337"/>
+```
+
+(You'll notice that in both of the formats, the bookID value is stored in the attribute `book_number`, as dictated by the `@simpl_tag("book_number")` annotation added to the bookID field.)
+
+Now that we've serialized some data... how can we go about deserializing it? 
 
 Deserializing a Book
 ===
-
 
