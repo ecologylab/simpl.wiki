@@ -25,11 +25,15 @@ In order for S.IM.PL to support data types, they must be annotated with DBAL ann
 
 In general, you probably won't have to use everything that DBAL supports. The most common annotations are as follows: 
 ```java
+// Field level annotations:
 @simpl_scalar // For scalar types; such as Integers, Strings, etc.
 @simpl_composite // For composite types; other objects that are S.IM.PL types! (Supports cycles, graphs, and references)
 @simpl_collection // For collections, such as Lists or Sets
 @simpl_map // For maps
+@simpl_tag("some_tag_name") // Overrides the tag/name binding for a field or class.
+@simpl_other_tags({"Other", "tag", "names"}) // Adds additional tag/name bindings for a field or class; handy for supporting old formats. 
 
+// Class level annotations:
 @simpl_inherit // Determines that a Simpl Object should inherit S.IM.PL type information from its superclass
 ```
 
@@ -52,7 +56,10 @@ public class Book
 	@simpl_scalar
 	private String authorName;
 	
-	@simpl_scalar
+	@simpl_scalar("book_number")
+        // We're going to map bookID to "book_number"
+        // These sorts of mappings can be handy, especially for handling old/pre-existing data schemas.
+        // @simpl_other_tags() is also a great tool for this  
 	private Integer bookID;
 
 	public Book()
