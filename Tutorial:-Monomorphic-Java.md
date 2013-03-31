@@ -15,7 +15,7 @@ Introduction
 
 To view this tutorial you will need to download the entire simplTutorials, simplTranslators and ecologylabFundamental projects. Access to the ecologylab fundamental project source is available through anonymous SVN access (user: anonymous, password: anonymous).
 
-The source for this tutorial is located under /trunk/simplTutorials/src/tutorials/
+The source for this tutorial is located here: https://github.com/ecologylab/simpl/wiki/Check-out-code-and-set-up-development-environment
 
 Java Annotated Classes
 ===
