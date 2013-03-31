@@ -123,7 +123,7 @@ or, XML:
 	String xmlResult = SimplTypesScope.serialize(abook, StringFormat.XML).toString();
 ```
 
-As you may notice, all we changed was the StringFormat to change the format of serialization. There are a large number of ways that we can serialize objects... We can serialize them to a file, an output stream, and appendable, etc. This is the simplest! 
+As you may notice, all we changed was the StringFormat to change the format of serialization. There are a large number of ways that we can serialize objects... We can serialize them to a `File`, an output stream, and `Appendable`, etc. This is just the simplest way! 
 
 Our serialized representations for the book would look like the following: 
 JSON:
@@ -142,3 +142,60 @@ Now that we've serialized some data... how can we go about deserializing it?
 Deserializing a Book
 ===
 
+In order to deserialize some data, S.IM.PL needs to have access to all of the descriptions for types that may be deserialized. The way we transmit this information is with a SimplTypesScope. You can think of a SimplTypesScope as a mapping between tag names and Descriptions. (Obviously, it does more than that behind the scenes!)
+
+We have two options when we work with type scopes. We can either: 
+
+1. Get the SimplTypesScope by loading a file
+2. Create the SimplTypesScope from descriptions in our source
+
+In languages which don't have reflection or strong type information (Python, Ruby, Objective C, etc), you'll need to use Option 1 and load your SimplTypesScope. In languages where the type information IS present, you simply can create it.
+
+Creating a SimplTypesScope to deserialize our book looks like so, in Java:
+
+```java
+	// A STS should contain all of the classes we expect to encounter
+	// Here, we're just expecting books! 
+	SimplTypesScope book_example_sts = SimplTypesScope.get("book_example", Book.class); 
+        // We name this type scope "book_example"... the name has use w/ Polymorphic data. 
+        // (Not relevant here, though!)
+```
+
+Once we have a SimplTypesScope, we can go ahead and deserialize our data. Deserialization can work on many different sources, such as files or input streams... we'll just deserialize a String:
+
+```java
+	String jsonBook = "{\"book\":{\"title\":\"Working Effectively with Legacy Code\",\"author_name\":\"Michael Feathers\",\"book_number\":\"1337\"}}";
+		
+	Object result = book_example_sts.deserialize(jsonBook, new TranslationContext(), StringFormat.JSON);
+```
+
+After deserialization, the object we get back is, in fact, the book we were serializing! 
+
+```java
+        // We get back a book
+	assertTrue(result instanceof Book);
+	Book book_from_json = (Book)result;
+	
+	// Validate that our book is what we expected...
+	assertEquals("Michael Feathers", book_from_json.getAuthorName());
+	assertEquals("Working Effectively with Legacy Code", book_from_json.getTitle());
+	assertTrue(1337 == book_from_json.getBookId());
+	// (It should be! S.IM.PL should just simply work!) 
+```
+
+This works just as well for XML deserialization, just be sure to change the StringFormat...
+
+```java
+
+	Object xml_result = book_example_sts.deserialize(xmlBook, new TranslationContext(), StringFormat.XML);
+````
+
+Conclusion
+===
+With this tutorial, you've learned about the core of S.IM.PL and how it progresses from data types to descriptions to serialized formats, and all the way back again! Now you can keep diving into S.IM.PL by completing other tutorials, or simply by writing some applications that use S.IM.PL!
+
+Further reading
+===
+You can read a code sample that implements the different parts of this tutorial at https://github.com/ecologylab/simplJava/blob/master/simplTests/test/simpl/tutorials/java/serializeBookDescriptor.java  Feel free to step through the code to get a better idea of how it all works! 
+
+More tutorials can be found on the Tutorials page on the wiki. If you have any other questions, don't hesitate to contact us!
