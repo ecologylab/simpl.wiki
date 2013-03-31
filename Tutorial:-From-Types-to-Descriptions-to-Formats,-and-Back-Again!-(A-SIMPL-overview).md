@@ -1,1 +1,71 @@
-    sadfasdf
+Overview
+===
+This tutorial will guide you through the entirety of S.IM.PL at a very high level. It will start with a humble data class and will cover annotating and describing the class. Once that is done, it will discuss how to serialize the class to different formats. Finally, it will cover how to deserialize S.IM.PL data. 
+
+A Data Type
+===
+
+Let's suppose that we have a very basic type that represents a book. In Java, we may represent this type like so:
+```java
+package simpl.tutorials.java;
+ 
+public class Book {
+ 
+	String title; 
+	
+	String authorName;
+	
+	Integer bookID;
+	
+/** Getters and setters elided for brevity ** /
+}
+```
+
+In order for S.IM.PL to support data types, they must be annotated with DBAL annotations. DBAL stands for "Data Binding Annotation Language" DBAL annotations cover a wide array of different data binding scenarios, such as collections, composites, scalars, tag name overrides, and more. 
+
+In general, you probably won't have to use everything that DBAL supports. The most common annotations are as follows: 
+```java
+@simpl_scalar // For scalar types; such as Integers, Strings, etc.
+@simpl_composite // For composite types; other objects that are S.IM.PL types! (Supports cycles, graphs, and references)
+@simpl_collection // For collections, such as Lists or Sets
+@simpl_map // For maps
+
+@simpl_inherit // Determines that a Simpl Object should inherit S.IM.PL type information from its superclass
+```
+
+To make a class S.IM.PL serializable, we must: 
+1. Annotate our fields with DBAL annotations appropriately
+2. Make sure that the class has a public, parameter-less constructor 
+3. Initialize default values for fields which are defined as interfaces in the public, parameter-less constructor. (Lists, other composite types, etc) 
+ 
+Our correctly annotated Book class may look as follows: 
+
+```java
+package simpl.translators.java;
+ 
+import ecologylab.serialization.annotations.simpl_scalar;
+public class Book
+{
+        @simpl_scalar
+	private String title;
+	
+	@simpl_scalar
+	private String authorName;
+	
+	@simpl_scalar
+	private Integer bookID;
+
+	public Book()
+	{
+            /** If we had a field like:
+              @simpl_collection private List<Integer> myList;
+                We would initialize it here like so: */
+             // myList = new ArrayList<Integer>();
+             // To select our default implementation behind the interface. 
+             // In this case, we don't have to initialize anything! 
+	}
+   
+/** Getters and setters elided for brevity */ 
+}
+```
+
