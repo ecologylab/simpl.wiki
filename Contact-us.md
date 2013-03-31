@@ -11,4 +11,4 @@ If you have questions about S.IM.PL's architecture, S.IM.PL Java, C#, or Javascr
 
 Via Twitter
 ===
-If you have questions about S.IM.PL's architecture, S.IM.PL Java, C#, or Javascript, you can tweet _TeeDub!
+If you have questions about S.IM.PL's architecture, S.IM.PL Java, C#, or Javascript, you can tweet @_TeeDub!
