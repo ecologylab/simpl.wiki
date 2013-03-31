@@ -1,4 +1,3 @@
-
 General prerequisites: 
 * Eclipse (http://www.eclipse.org/downloads/)
 * Git (There are countless distributions for all platforms. http://git-scm.com/book/en/Getting-Started-Installing-Git lists a few options)
@@ -34,6 +33,6 @@ fatal: https://github.com/ecologylab/simpljava.git/info/refs?service=git-upload-
 
 5.  Set the root directory to the root directory of your workspace. You should see all of the projects for the S.IM.PL folders. Import the simplCore, simplTests, simplSunSpecifics, simplAndroidSpecifics and simplTranslators projects into your workspace. 
 
-6. If you don't have the Android development tools, feel free to close the simplAndroidSpecifics project. 
+6. If you don't have the Android development tools, close the simplAndroidSpecifics project. (Right Click-> Close Project). Otherwise, you'll have build errors to contend with.  
 
 7.  At this point, you've successfully set up your development environment in Java! Feel free to move onto the Tutorials (https://github.com/ecologylab/simpl/wiki/Tutorials) or just try hacking away on S.IM.PL!
