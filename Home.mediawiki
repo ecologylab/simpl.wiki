@@ -39,7 +39,9 @@ Here is a brief list of projects that S.IM.PL has been used on:
 
 If you have written a project that uses S.IM.PL, feel free to contact us and we'll add it to the list!
 
-==Tutorials==
+==Getting Started==
+To get started, [[Check out code and set up development environment | Check out code and set up a development environment.]] and then browse through some of our [[Tutorials]]
+
 We've created a set of tutorials on S.IM.PL. (And we are also in the process of writing some more comprehensive tutorials covering how to reimplement S.IM.PL in other languages!) A full list of those tutorials can be found on the [[Tutorials]] page. If you're looking for a straightforward introduction to S.IM.PL, you can work your way through the [[Tutorial:-Monomorphic-Java]]. 
 
 ==Implementations== 
