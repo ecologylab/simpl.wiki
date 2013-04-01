@@ -5,6 +5,9 @@ This page contains an index of different tutorials that explain and demonstrate 
 [[Tutorial: From Types to Descriptions to Formats, and Back Again! (A SIMPL overview) | An Overview of S.IM.PL]] - This tutorial is a great place to start learning about S.IM.PL. It covers the core functionality of S.IM.PL by annotating a Java class with DBAL (Data Binding Annotation Language; our language for annotating important data fields on objects), serializing it, and deserializing it. 
 
 ==Java Tutorials==
+
+If you git cloned the simplJava repository, you already have access to S.IM.PL tutorial code in the SimplTutorials folder. These tutorials walk you through the code you'll find there.
+
 [[Tutorial:-Monomorphic-Java | Introduction: Monomorphic Java]] - This tutorial introduces you to the basics of S.IM.PL on Java. It will introduce you to DBAL annotations, Simpl Types Scopes, and the general de/serialization work flows in java. 
 
 [[Tutorial:-Polymorphic-Java | Polymorphic Java]] - S.IM.PL natively supports de/serialization of polymoprhic types! This tutorial explains the polymorphic data support with an example in Java.  
