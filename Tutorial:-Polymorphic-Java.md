@@ -172,9 +172,10 @@ Serialization & Deserialization
 Game Data XML File
 ===
 
-```xml
+
 Below is the sample XML file we have used as our GameData. We can see that there are three different types of threats. Which are subclasses of "Threat" and belongs to the same collection
 
+```xml
 <game_data timestamp="1234399958508" cyc_rem="8078" loaded="true"
 	running="true" score="-28.066665835678577">
 	<threats>
