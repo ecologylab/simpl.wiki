@@ -15,7 +15,7 @@ Introduction
 
 To view this tutorial you will need to download the entire simplTutorials, simplTranslators and ecologylabFundamental projects. Access to the ecologylab fundamental project source is available through anonymous SVN access (user: anonymous, password: anonymous).
 
-The source for this tutorial is located here: https://github.com/ecologylab/simpl/wiki/Check-out-code-and-set-up-development-environment
+If you used the tutorial for setting up your dev environment (https://github.com/ecologylab/simpl/wiki/Check-out-code-and-set-up-development-environment) you should already have this tutorial. It is located under simplJava/SimplTutorial/src/ecologylab/tutorials/rss/MonomorphicJavaTutorial
 
 Java Annotated Classes
 ===
