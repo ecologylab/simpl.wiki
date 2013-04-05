@@ -111,8 +111,7 @@ Suppose we have an instance of a book object, initialized below:
         abook.setAuthorName("Michael Feathers");
         abook.setBookID(1337);
         abook.setTitle("Working Effectively with Legacy Code");
-            // 
-            //
+
 ```
 
 To S.IM.PL serialize this object, we simply call `SimplTypesScope.serialize()`! 
