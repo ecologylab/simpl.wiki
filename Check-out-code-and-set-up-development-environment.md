@@ -36,3 +36,36 @@ fatal: https://github.com/ecologylab/simpljava.git/info/refs?service=git-upload-
 6. If you don't have the Android development tools, close the simplAndroidSpecifics project. (Right Click-> Close Project). Otherwise, you'll have build errors to contend with.  
 
 7.  At this point, you've successfully set up your development environment in Java! Feel free to move onto the Tutorials (https://github.com/ecologylab/simpl/wiki/Tutorials) or just try hacking away on S.IM.PL!
+
+
+
+
+Setting up a C# development environment
+===
+
+0. Install Microsoft Visual Studio 2012 http://www.microsoft.com/visualstudio/eng/downloads
+
+1. In the terminal of your choice, `Git clone` the simplJava repository with the command: 
+```
+git clone https://github.com/ecologylab/ecologylabFundamental.NET
+```
+Make sure to get the case right! If you see messages like the following, you've probably mistyped the repository URL:
+```
+fatal: https://github.com/ecologylab/ecologylabFundamental.NET.git/info/refs?service=git-upload-pack not found: did you run git server-info on the server?
+```
+
+2. The 'EcologylabFundamental.NET' project is broken into a few different projects: 
+```
+-> Simpl.Fundamental : 
+-> Simpl.Fundamental.DotNet :
+-> Simpl.OODSS : 
+-> Simpl.Serialization :
+-> Simpl.Serialization.DotNet :
+-> Simpl.Serialization.Tests :
+-> Simpl.Tutorials :
+-> Simpl.Tutorials.Test : 
+```
+
+3. Start Microsoft Visual Studio 2012, click "Open Project", and navigate to ecologylabFundamental.NET. Select the project "EcologylabFundamental.NET".
+
+4. Be sure to download Json.NET DLL [http://json.codeplex.com/releases/view/74287] and put it in folders that depend on it.
