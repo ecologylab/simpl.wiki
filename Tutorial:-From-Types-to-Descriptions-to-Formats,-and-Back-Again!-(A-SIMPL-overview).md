@@ -84,7 +84,7 @@ Descriptions are similar to classes such as Java's `Class` and `Field` or C#'s `
 
 You can obtain ClassDescriptors (which describe all of the fields and aspects of a given class) with the following code: 
 ```java
-ClassDescriptor book_descriptor = ClassDescriptors.getClassDescriptor(Book.class); 
+ClassDescriptor book_descriptor = ClassDescriptor.getClassDescriptor(Book.class); 
 ```
 
 As an exercise, try getting a class descriptor and looking at the sorts of data they contain! 
