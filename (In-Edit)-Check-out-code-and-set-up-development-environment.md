@@ -45,7 +45,7 @@ Setting up a C# development environment
 
 0. Install Microsoft Visual Studio 2012 http://www.microsoft.com/visualstudio/eng/downloads
 
-1. In the terminal of your choice, `Git clone` the simplJava repository with the command: 
+1. In the terminal of your choice, `Git clone` the ecologylabFundamental.NET repository with the command: 
 ```
 git clone https://github.com/ecologylab/ecologylabFundamental.NET
 ```
@@ -68,4 +68,7 @@ fatal: https://github.com/ecologylab/ecologylabFundamental.NET.git/info/refs?ser
 
 3. Start Microsoft Visual Studio 2012, click "Open Project", and navigate to ecologylabFundamental.NET. Select the project "EcologylabFundamental.NET".
 
-4. Be sure to download Json.NET DLL [http://json.codeplex.com/releases/view/74287] and put it in folders that depend on it.
+4. Be sure the Json.NET DLL is installed, included in relevant folders, and referenced by relevant projects.
+http://json.codeplex.com/releases/view/74287
+
+5. At this point, you've successfully set up your development environment in C#! Feel free to move onto the Tutorials (https://github.com/ecologylab/simpl/wiki/Tutorials) or just try hacking away on S.IM.PL!
