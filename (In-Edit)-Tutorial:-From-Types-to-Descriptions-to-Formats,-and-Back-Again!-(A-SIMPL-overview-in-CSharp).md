@@ -6,7 +6,7 @@ A Book Data Type
 ===
 
 Let's suppose that we have a very basic type that represents a book. In C-Sharp, we may represent this type like so:
-```csharp
+```c#
 
 namespace Simpl.Tutorials
 {
@@ -30,17 +30,12 @@ In general, you probably won't have to use everything that DBAL supports. The mo
 // Field level annotations:
 [SimplScalar] // For scalar types; such as Integers, Strings, etc.
 [SimplComposite] // For composite types; other objects that are S.IM.PL types! (Supports cycles, graphs, and references)
-@simpl_collection 
 [SimplCollection]// For collections, such as Lists or Sets
-@simpl_map 
 [SimplMap]// For maps
-@simpl_tag("some_tag_name") 
 [SimplTag("some_tag_name")] // Overrides the tag/name binding for a field or class.
-@simpl_other_tags({"Other", "tag", "names"}) 
 [SimplOtherTags({"Other", "tag", "names"})] // Adds additional tag/name bindings for a field or class; handy for supporting old formats. 
 
 // Class level annotations:
-@simpl_inherit 
 [SimplInherit] // Determines that a Simpl Object should inherit S.IM.PL type information from its superclass
 ```
 
@@ -95,7 +90,7 @@ S.IM.PL's "cross-language type system" helps make mappings between different lan
 Descriptions are similar to classes such as Java's `Class` and `Field` or C#'s `Type` and `FieldInfo`. (In fact, in C# and Java, descriptions are often simply derived from these types). The crucial difference is that descriptions can be serialized from language to language and that descriptions contain all of the relevant type information needed to map data across programming languages. 
 
 You can obtain ClassDescriptors (which describe all of the fields and aspects of a given class) with the following code: 
-```java
+```c#
 ClassDescriptor book_descriptor = ClassDescriptors.getClassDescriptor(Book.class); 
 ```
 
