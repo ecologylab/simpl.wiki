@@ -5,36 +5,43 @@ This tutorial will guide you through the entirety of S.IM.PL at a very high leve
 A Book Data Type
 ===
 
-Let's suppose that we have a very basic type that represents a book. In Java, we may represent this type like so:
-```java
-package simpl.tutorials.java;
- 
-public class Book {
- 
-	String title; 
+Let's suppose that we have a very basic type that represents a book. In C-Sharp, we may represent this type like so:
+```csharp
+
+namespace Simpl.Tutorials
+{
+    public class Book 
+    {
+        String title; 
 	
 	String authorName;
 	
-	Integer bookID;
+	int bookID;
 	
 /** Getters and setters elided for brevity ** /
+    }
 }
 ```
 
 In order for S.IM.PL to support data types, they must be annotated with DBAL annotations. DBAL stands for "Data Binding Annotation Language" DBAL annotations cover a wide array of different data binding scenarios, such as collections, composites, scalars, tag name overrides, and more. 
 
 In general, you probably won't have to use everything that DBAL supports. The most common annotations are as follows: 
-```java
+```csharp
 // Field level annotations:
-@simpl_scalar // For scalar types; such as Integers, Strings, etc.
-@simpl_composite // For composite types; other objects that are S.IM.PL types! (Supports cycles, graphs, and references)
-@simpl_collection // For collections, such as Lists or Sets
-@simpl_map // For maps
-@simpl_tag("some_tag_name") // Overrides the tag/name binding for a field or class.
-@simpl_other_tags({"Other", "tag", "names"}) // Adds additional tag/name bindings for a field or class; handy for supporting old formats. 
+[SimplScalar] // For scalar types; such as Integers, Strings, etc.
+[SimplComposite] // For composite types; other objects that are S.IM.PL types! (Supports cycles, graphs, and references)
+@simpl_collection 
+[SimplCollection]// For collections, such as Lists or Sets
+@simpl_map 
+[SimplMap]// For maps
+@simpl_tag("some_tag_name") 
+[SimplTag("some_tag_name")] // Overrides the tag/name binding for a field or class.
+@simpl_other_tags({"Other", "tag", "names"}) 
+[SimplOtherTags({"Other", "tag", "names"})] // Adds additional tag/name bindings for a field or class; handy for supporting old formats. 
 
 // Class level annotations:
-@simpl_inherit // Determines that a Simpl Object should inherit S.IM.PL type information from its superclass
+@simpl_inherit 
+[SimplInherit] // Determines that a Simpl Object should inherit S.IM.PL type information from its superclass
 ```
 
 To make a class S.IM.PL serializable, we must: 
@@ -44,35 +51,40 @@ To make a class S.IM.PL serializable, we must:
  
 Our correctly annotated Book class may look as follows: 
 
-```java
-package simpl.translators.java;
- 
-import ecologylab.serialization.annotations.simpl_scalar;
-public class Book
+```csharp
+namespace Simpl.Tutorials
 {
-        @simpl_scalar
-	private String title;
-	
-	@simpl_scalar
-	private String authorName;
-	
-	@simpl_scalar("book_number")
-        // We're going to map bookID to "book_number"
-        // These sorts of mappings can be handy, especially for handling old/pre-existing data schemas.
-        // @simpl_other_tags() is also a great tool for this  
-	private Integer bookID;
+    public class Book
+    {
+        [SimplScalar]
+        String title;
 
-	public Book()
-	{
-            /** If we had a field like:
-              @simpl_collection private List<Integer> myList;
-                We would initialize it here like so: */
-             // myList = new ArrayList<Integer>();
-             // To select our default implementation behind the interface. 
-             // In this case, we don't have to initialize anything! 
-	}
+        [SimplScalar]
+        String authorName;
+
+        [SimplScalar]
+        [SimplTag("book_number")]
+        int bookID;
+        //We're going to map bookID to "book_number"
+        //These sorts of mappings can be handy, especially for handling old/pre-existing data schemas.
+        // [simpl_other_tags()] is also a great tool for this
+
+
+
+        public Book()
+        {
+            /* If we had a field like:
+             * [simple_collection] private List<int>() myList;
+             *  We would initialize it here like so: */
+            // myList = new ArrayList<Integer>();
+            // To select our default implementation behind the interface.
+            // In this case, we don't have to initialize anything
+
+
+        }
    
-/** Getters and setters elided for brevity */ 
+        /** Getters and setters elided for brevity */ 
+    }
 }
 ```
 
@@ -97,30 +109,30 @@ We can serialize a book object in as many different formats as are supported by 
 
 Suppose we have an instance of a book object, initialized below: 
 
-```java
+```csharp
 	Book abook = new Book();
-	// Here's an instance of our type to serialize. 
-	
-	abook.setAuthorName("Michael Feathers");
-	abook.setBookId(1337);
-	abook.setTitle("Working Effectively with Legacy Code");
-	// S.IM.PL serialized objects don't have to be JavaBeans;
-	// They can just be POJO's too! 
+        //Here's an instance of our type to serialize
+
+        abook.setAuthorName("Michael Feathers");
+        abook.setBookID(1337);
+        abook.setTitle("Working Effectively with Legacy Code");
+            // 
+            //
 ```
 
 To S.IM.PL serialize this object, we simply call `SimplTypesScope.serialize()`! 
 
 To serialize to JSON:
-```java
+```csharp
         // Serialize to JSON
-	String jsonResult = SimplTypesScope.serialize(abook, StringFormat.JSON).toString();
+	String jsonResult = SimplTypesScope.serialize(abook, StringFormat.Json)
 ```
 
 or, XML:
-```java
+```csharp
         // Serialize to XML
 	// (Just change the StringFormat parameter!) 
-	String xmlResult = SimplTypesScope.serialize(abook, StringFormat.XML).toString();
+	String xmlResult = SimplTypesScope.serialize(abook, StringFormat.Xml);
 ```
 
 As you may notice, all we changed was the StringFormat to change the format of serialization. There are a large number of ways that we can serialize objects... We can serialize them to a `File`, an output stream, and `Appendable`, etc. This is just the simplest way! 
@@ -135,7 +147,7 @@ XML:
 <book title="Working Effectively with Legacy Code" author_name="Michael Feathers" book_number="1337"/>
 ```
 
-(You'll notice that in both of the formats, the bookID value is stored in the attribute `book_number`, as dictated by the `@simpl_tag("book_number")` annotation added to the bookID field.)
+(You'll notice that in both of the formats, the bookID value is stored in the attribute `book_number`, as dictated by the `[SimplTag("book_number")]` annotation added to the bookID field.)
 
 Now that we've serialized some data... how can we go about deserializing it? 
 
@@ -156,36 +168,36 @@ Creating a SimplTypesScope to deserialize our book looks like so, in Java:
 ```java
 	// A STS should contain all of the classes we expect to encounter
 	// Here, we're just expecting books! 
-	SimplTypesScope book_example_sts = SimplTypesScope.get("book_example", Book.class); 
+	SimplTypesScope book_example_sts = new SimplTypesScope("book_example", typeof(Book)); 
         // We name this type scope "book_example"... the name has use w/ Polymorphic data. 
         // (Not relevant here, though!)
 ```
 
 Once we have a SimplTypesScope, we can go ahead and deserialize our data. Deserialization can work on many different sources, such as files or input streams... we'll just deserialize a String:
 
-```java		
-	Object result = book_example_sts.deserialize(jsonBook, new TranslationContext(), StringFormat.JSON);
+```csharp	
+	Object result1 = book_example_sts.Deserialize(jsonResult, StringFormat.Json);
 ```
 
 After deserialization, the object we get back is, in fact, the book we were serializing! 
 
-```java
+```csharp
         // We get back a book
-	assertTrue(result instanceof Book);
-	Book book_from_json = (Book)result;
+	Assert.IsTrue(result1.GetType().IsAssignableFrom(abook.GetType()));
+	Book book_from_json = (Book)result1;
 	
 	// Validate that our book is what we expected...
-	assertEquals("Michael Feathers", book_from_json.getAuthorName());
-	assertEquals("Working Effectively with Legacy Code", book_from_json.getTitle());
-	assertTrue(1337 == book_from_json.getBookId());
+	Assert.AreEqual(book_from_json.getAuthor(), "Michael Feathers");
+        Assert.AreEqual(book_from_json.getBookID(), 1337);
+        Assert.AreEqual(book_from_json.getTitle(), "Working Effectively with Legacy Code");
 	// (It should be! S.IM.PL should just simply work!) 
 ```
 
 This works just as well for XML deserialization, just be sure to change the StringFormat...
 
-```java
+```csharp
 
-	Object xml_result = book_example_sts.deserialize(xmlBook, new TranslationContext(), StringFormat.XML);
+	Object result2 = book_example_sts.Deserialize(xmlResult, StringFormat.Xml);
 ````
 
 Conclusion
