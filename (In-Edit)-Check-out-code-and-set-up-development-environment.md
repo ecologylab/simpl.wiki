@@ -56,14 +56,11 @@ fatal: https://github.com/ecologylab/ecologylabFundamental.NET.git/info/refs?ser
 
 2. The 'EcologylabFundamental.NET' project is broken into a few different projects: 
 ```
--> Simpl.Fundamental : 
--> Simpl.Fundamental.DotNet :
--> Simpl.OODSS : 
--> Simpl.Serialization :
--> Simpl.Serialization.DotNet :
--> Simpl.Serialization.Tests :
--> Simpl.Tutorials :
--> Simpl.Tutorials.Test : 
+-> Simpl.Fundamental: Contains the core implementation of S.IM.PL
+-> Simpl.Fundamental.DotNet: Fundamental platform specifics
+-> Simpl.Serialization: Contains serialization information
+-> Simpl.Serialization.DotNet: Platform specific type information
+-> Simpl.Tutorials: Contains the Book.cs and Main.cs files used in the tutorial.
 ```
 
 3. Start Microsoft Visual Studio 2012, click "Open Project", and navigate to ecologylabFundamental.NET. Select the project "EcologylabFundamental.NET".
