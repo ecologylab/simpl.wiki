@@ -6,7 +6,7 @@ A Book Data Type
 ===
 
 Let's suppose that we have a very basic type that represents a book. In C-Sharp, we may represent this type like so:
-```c#
+~~~cs
 
 namespace Simpl.Tutorials
 {
@@ -21,7 +21,7 @@ namespace Simpl.Tutorials
 /** Getters and setters elided for brevity ** /
     }
 }
-```
+~~~
 
 In order for S.IM.PL to support data types, they must be annotated with DBAL annotations. DBAL stands for "Data Binding Annotation Language" DBAL annotations cover a wide array of different data binding scenarios, such as collections, composites, scalars, tag name overrides, and more. 
 
@@ -33,7 +33,7 @@ In general, you probably won't have to use everything that DBAL supports. The mo
 [SimplCollection]// For collections, such as Lists or Sets
 [SimplMap]// For maps
 [SimplTag("some_tag_name")] // Overrides the tag/name binding for a field or class.
-[SimplOtherTags({"Other", "tag", "names"})] // Adds additional tag/name bindings for a field or class; handy for supporting old formats. 
+[SimplOtherTags("Other", "tag", "names")] // Adds additional tag/name bindings for a field or class; handy for supporting old formats. 
 
 // Class level annotations:
 [SimplInherit] // Determines that a Simpl Object should inherit S.IM.PL type information from its superclass
@@ -89,9 +89,9 @@ S.IM.PL's "cross-language type system" helps make mappings between different lan
 
 Descriptions are similar to classes such as Java's `Class` and `Field` or C#'s `Type` and `FieldInfo`. (In fact, in C# and Java, descriptions are often simply derived from these types). The crucial difference is that descriptions can be serialized from language to language and that descriptions contain all of the relevant type information needed to map data across programming languages. 
 
-You can obtain ClassDescriptors (which describe all of the fields and aspects of a given class) with the following code: 
+You can obtain ClassDescriptor (which describe all of the fields and aspects of a given class) with the following code: 
 ```c#
-ClassDescriptor book_descriptor = ClassDescriptors.getClassDescriptor(Book.class); 
+ClassDescriptor book_descriptor = ClassDescriptor.GetClassDescriptor(typeof(Book)); 
 ```
 
 As an exercise, try getting a class descriptor and looking at the sorts of data they contain! 
