@@ -6,19 +6,19 @@ A Book Data Type
 ===
 
 Let's suppose that we have a very basic type that represents a book. In C-Sharp, we may represent this type like so:
-~~~cs
 
+~~~cs
 namespace Simpl.Tutorials
 {
     public class Book 
     {
         String title; 
 	
-	String authorName;
+        String authorName;
 	
-	int bookID;
+        int bookID;
 	
-/** Getters and setters elided for brevity ** /
+        /** Getters and setters elided for brevity ** /
     }
 }
 ~~~
@@ -27,21 +27,26 @@ In order for S.IM.PL to support data types, they must be annotated with DBAL ann
 
 In general, you probably won't have to use everything that DBAL supports. The most common annotations are as follows: 
 ```csharp
+// It is worth noting that the specific syntax of these annotations is C# specific
+
 // Field level annotations:
-[SimplScalar] // For scalar types; such as Integers, Strings, etc.
-[SimplComposite] // For composite types; other objects that are S.IM.PL types! (Supports cycles, graphs, and references)
-[SimplCollection]// For collections, such as Lists or Sets
-[SimplMap]// For maps
-[SimplTag("some_tag_name")] // Overrides the tag/name binding for a field or class.
-[SimplOtherTags("Other", "tag", "names")] // Adds additional tag/name bindings for a field or class; handy for supporting old formats. 
+       [SimplScalar] // For scalar types; such as Integers, Strings, etc.
+       [SimplComposite] // For composite types; other objects that are S.IM.PL types! (Supports cycles, graphs, and references)
+       [SimplCollection]// For collections, such as Lists or Sets
+       [SimplMap]// For maps
+       [SimplTag("some_tag_name")] // Overrides the tag/name binding for a field or class.
+       [SimplOtherTags("Other", "tag", "names")] // Adds additional tag/name bindings for a field or class; handy for supporting old formats. 
 
 // Class level annotations:
-[SimplInherit] // Determines that a Simpl Object should inherit S.IM.PL type information from its superclass
+         [SimplInherit] // Determines that a Simpl Object should inherit S.IM.PL type information from its superclass
 ```
 
 To make a class S.IM.PL serializable, we must: 
+
 1. Annotate our fields with DBAL annotations appropriately
+
 2. Make sure that the class has a public, parameter-less constructor 
+
 3. Initialize default values for fields which are defined as interfaces in the public, parameter-less constructor. (Lists, other composite types, etc) 
  
 Our correctly annotated Book class may look as follows: 
@@ -105,8 +110,8 @@ We can serialize a book object in as many different formats as are supported by 
 Suppose we have an instance of a book object, initialized below: 
 
 ```csharp
-	Book abook = new Book();
-        //Here's an instance of our type to serialize
+        Book abook = new Book();
+//Here's an instance of our type to serialize
 
         abook.setAuthorName("Michael Feathers");
         abook.setBookID(1337);
@@ -118,15 +123,15 @@ To S.IM.PL serialize this object, we simply call `SimplTypesScope.serialize()`!
 
 To serialize to JSON:
 ```csharp
-        // Serialize to JSON
-	String jsonResult = SimplTypesScope.serialize(abook, StringFormat.Json)
+// Serialize to JSON
+        String jsonResult = SimplTypesScope.serialize(abook, StringFormat.Json)
 ```
 
 or, XML:
 ```csharp
-        // Serialize to XML
-	// (Just change the StringFormat parameter!) 
-	String xmlResult = SimplTypesScope.serialize(abook, StringFormat.Xml);
+// Serialize to XML
+// (Just change the StringFormat parameter!) 
+        String xmlResult = SimplTypesScope.serialize(abook, StringFormat.Xml);
 ```
 
 As you may notice, all we changed was the StringFormat to change the format of serialization. There are a large number of ways that we can serialize objects... We can serialize them to a `File`, an output stream, and `Appendable`, etc. This is just the simplest way! 
@@ -134,11 +139,11 @@ As you may notice, all we changed was the StringFormat to change the format of s
 Our serialized representations for the book would look like the following: 
 JSON:
 ```json
-{"book":{"title":"Working Effectively with Legacy Code","author_name":"Michael Feathers","book_number":"1337"}}
+        {"book":{"title":"Working Effectively with Legacy Code","author_name":"Michael Feathers","book_number":"1337"}}
 ```
 XML:
 ```xml
-<book title="Working Effectively with Legacy Code" author_name="Michael Feathers" book_number="1337"/>
+        <book title="Working Effectively with Legacy Code" author_name="Michael Feathers" book_number="1337"/>
 ```
 
 (You'll notice that in both of the formats, the bookID value is stored in the attribute `book_number`, as dictated by the `[SimplTag("book_number")]` annotation added to the bookID field.)
@@ -153,45 +158,47 @@ In order to deserialize some data, S.IM.PL needs to have access to all of the de
 We have two options when we work with type scopes. We can either: 
 
 1. Get the SimplTypesScope by loading a file
+
 2. Create the SimplTypesScope from descriptions in our source
 
 In languages which don't have reflection or strong type information (Python, Ruby, Objective C, etc), you'll need to use Option 1 and load your SimplTypesScope. In languages where the type information IS present, you simply can create it.
 
-Creating a SimplTypesScope to deserialize our book looks like so, in Java:
+Creating a SimplTypesScope to deserialize our book looks like so, in C#:
 
-```java
-	// A STS should contain all of the classes we expect to encounter
-	// Here, we're just expecting books! 
-	SimplTypesScope book_example_sts = new SimplTypesScope("book_example", typeof(Book)); 
-        // We name this type scope "book_example"... the name has use w/ Polymorphic data. 
-        // (Not relevant here, though!)
+```csharp
+// A STS should contain all of the classes we expect to encounter
+// Here, we're just expecting books! 
+        SimplTypesScope book_example_sts = new SimplTypesScope("book_example", typeof(Book)); 
+
+// We name this type scope "book_example"... the name has use w/ Polymorphic data. 
+// (Not relevant here, though!)
 ```
 
 Once we have a SimplTypesScope, we can go ahead and deserialize our data. Deserialization can work on many different sources, such as files or input streams... we'll just deserialize a String:
 
 ```csharp	
-	Object result1 = book_example_sts.Deserialize(jsonResult, StringFormat.Json);
+         Object result1 = book_example_sts.Deserialize(jsonResult, StringFormat.Json);
 ```
 
 After deserialization, the object we get back is, in fact, the book we were serializing! 
 
 ```csharp
-        // We get back a book
-	Assert.IsTrue(result1.GetType().IsAssignableFrom(abook.GetType()));
-	Book book_from_json = (Book)result1;
+// We get back a book
+        Assert.IsTrue(result1.GetType().IsAssignableFrom(abook.GetType()));
+        Book book_from_json = (Book)result1;
 	
-	// Validate that our book is what we expected...
-	Assert.AreEqual(book_from_json.getAuthor(), "Michael Feathers");
+// Validate that our book is what we expected...
+        Assert.AreEqual(book_from_json.getAuthor(), "Michael Feathers");
         Assert.AreEqual(book_from_json.getBookID(), 1337);
         Assert.AreEqual(book_from_json.getTitle(), "Working Effectively with Legacy Code");
-	// (It should be! S.IM.PL should just simply work!) 
+
+        // (It should be! S.IM.PL should just simply work!) 
 ```
 
-This works just as well for XML deserialization, just be sure to change the StringFormat...
+This works just as well for XML deserialization, just be sure to change the StringFormat.
 
 ```csharp
-
-	Object result2 = book_example_sts.Deserialize(xmlResult, StringFormat.Xml);
+        Object result2 = book_example_sts.Deserialize(xmlResult, StringFormat.Xml);
 ````
 
 Conclusion
@@ -200,6 +207,6 @@ With this tutorial, you've learned about the core of S.IM.PL and how it progress
 
 Further reading
 ===
-You can read a code sample that implements the different parts of this tutorial at https://github.com/ecologylab/simplJava/blob/master/simplTests/test/simpl/tutorials/java/serializeBookDescriptor.java  You can work with the code by setting up a development environment (https://github.com/ecologylab/simpl/wiki/Check-out-code-and-set-up-development-environment). Feel free to step through the code to get a better idea of how it all works! 
+You can read a code sample that implements the different parts of this tutorial at https://github.com/ecologylab/ecologylabFundamental.NET/tree/master/Simpl.Tutorials You can work with the code by setting up a development environment (https://github.com/ecologylab/simpl/wiki/Check-out-code-and-set-up-development-environment). Feel free to step through the code to get a better idea of how it all works! 
 
 More tutorials can be found on the Tutorials page on the wiki. If you have any other questions, don't hesitate to contact us!
