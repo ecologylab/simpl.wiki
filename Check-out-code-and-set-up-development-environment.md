@@ -1,8 +1,15 @@
-General prerequisites: 
+General Java prerequisites: 
 * Eclipse (http://www.eclipse.org/downloads/)
 * Git (There are countless distributions for all platforms. http://git-scm.com/book/en/Getting-Started-Installing-Git lists a few options)
 * A Github (www.github.com) account for (For pull requests, primarily)
 * Recent versions of the JDK / JRE (which support Java 1.6) for your platform. (Java is our reference implementation)
+
+
+General C# prerequisites
+* Microsoft Visual Studio 2012. http://www.microsoft.com/visualstudio/eng/downloads
+* Git (There are countless distributions for all platforms. http://git-scm.com/book/en/Getting-Started-Installing-Git lists a few options)
+* A Github (www.github.com) account for (For pull requests, primarily)
+* Have the latest versionhttp://json.codeplex.com/releases/view/74287
  
 Setting up a Java development environment:
 ===
@@ -40,12 +47,11 @@ fatal: https://github.com/ecologylab/simpljava.git/info/refs?service=git-upload-
 
 
 
+
 Setting up a C# development environment
 ===
 
-0. Install Microsoft Visual Studio 2012 http://www.microsoft.com/visualstudio/eng/downloads
-
-1. In the terminal of your choice, `Git clone` the ecologylabFundamental.NET repository with the command: 
+0. In the terminal of your choice, `Git clone` the ecologylabFundamental.NET repository with the command: 
 ```
 git clone https://github.com/ecologylab/ecologylabFundamental.NET
 ```
@@ -54,7 +60,7 @@ Make sure to get the case right! If you see messages like the following, you've 
 fatal: https://github.com/ecologylab/ecologylabFundamental.NET.git/info/refs?service=git-upload-pack not found: did you run git server-info on the server?
 ```
 
-2. The 'EcologylabFundamental.NET' project is broken into a few different projects: 
+1. The 'EcologylabFundamental.NET' project is broken into a few different projects: 
 ```
 -> Simpl.Fundamental: Contains the core implementation of S.IM.PL
 -> Simpl.Fundamental.DotNet: Fundamental platform specifics
@@ -63,9 +69,9 @@ fatal: https://github.com/ecologylab/ecologylabFundamental.NET.git/info/refs?ser
 -> Simpl.Tutorials: Contains the Book.cs and Main.cs files used in the tutorial.
 ```
 
-3. Start Microsoft Visual Studio 2012, click "Open Project", and navigate to ecologylabFundamental.NET. Select the project "EcologylabFundamental.NET".
+2. Start Microsoft Visual Studio 2012, click "Open Project", and navigate to ecologylabFundamental.NET. Select the project "EcologylabFundamental.NET".
 
-4. Be sure the Json.NET DLL is installed, included in relevant folders, and referenced by relevant projects.
+3. Be sure the Json.NET DLL is installed, included in relevant folders, and referenced by relevant projects.
 http://json.codeplex.com/releases/view/74287
 
-5. At this point, you've successfully set up your development environment in C#! Feel free to move onto the Tutorials (https://github.com/ecologylab/simpl/wiki/Tutorials) or just try hacking away on S.IM.PL!
+4. At this point, you've successfully set up your development environment in C#! Feel free to move onto the Tutorials (https://github.com/ecologylab/simpl/wiki/Tutorials) or just try hacking away on S.IM.PL!
