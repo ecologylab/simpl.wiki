@@ -2,9 +2,9 @@
 		
 ### DBAL overview	
 		
-### Supported serialization languages:
-	- JSON
-	- XML
+### Supported serialization formats:
+- JSON
+- XML
 	
 ### Supported Types
 #### Scalars
