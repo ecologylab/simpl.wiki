@@ -1,12 +1,12 @@
-## Table of Contents
+### Table of Contents
 		
-## DBAL overview	
+### DBAL overview	
 		
-## Supported serialization languages:
+### Supported serialization languages:
 	- JSON
 	- XML
 	
-## Supported Types
+### Supported Types
 #### Scalars
 	- String
 	- String Builder
@@ -55,7 +55,7 @@
 	- HashmapArrayList
 	- Scope
 	
-## The (De) Serialization Process
+### The (De) Serialization Process
 		
 #### Format Classes, Collections, and Scalar Types
 	- Annotate with DBAL
