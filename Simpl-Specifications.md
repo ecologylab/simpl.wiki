@@ -1,8 +1,18 @@
 ### Table of Contents
-		
+1. DBAL overview
+2. Supported serialization formats
+3. Supported Types
+    1. Scalars
+    2. Composites
+    3. Collections
+4. The (De)Serialization Process
+    1. Formatting Classes, Scalars, and Collections	
+    2. 	Establishing a SimplTypesScope  
+    3.  The Deserialization Hook Strategy
+
 ### DBAL overview	
 		
-### Supported serialization formats:
+### Supported serialization formats
 - JSON
 - XML
 	
@@ -59,9 +69,10 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
 #### Format Classes, Collections, and Scalar Types
 - Annotate with DBAL
 - If a class, make certain it has a public parameter-less constructor
-- 
+
 		
 #### Establishing SimplTypesScope
 - Required for deserialization
 - List of all classes in the scope that need to be considered
-- 
+
+#### Deserialization Hook Strategy
