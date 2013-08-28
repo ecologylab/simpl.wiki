@@ -1,14 +1,14 @@
 ### Table of Contents
-1. DBAL overview
-2. Supported serialization formats
-3. Supported Types
-    1. Scalars
-    2. Composites
-    3. Collections
-4. The (De)Serialization Process
-    1. Formatting Classes, Scalars, and Collections	
-    2. 	Establishing a SimplTypesScope  
-    3.  The Deserialization Hook Strategy
+1. [DBAL overview][dbal]
+2. [Supported serialization formats][supported_serialization_formats]
+3. [Supported Types][supported_types]
+    1. [Scalars][scalars]
+    2. [Composites[composites]
+    3. [Collections][collections]
+4. [The (De)Serialization Process][de_serialization_process]
+    1. [Formatting Classes, Scalars, and Collections][]
+    2. 	Establishing a SimplTypesScope][]  
+    3.  The Deserialization Hook Strategy][]
 
 ### DBAL overview	
 		
@@ -16,8 +16,8 @@
 - JSON
 - XML
 	
-### Supported Types
-#### Scalars
+### [Supported Types][]
+#### [Scalars][]
 - String
 - String Builder
 - Integer
@@ -55,26 +55,30 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
 - Image
 - Color
 		
-#### Composites
+#### [Composites][]
 - Classes
 			
-#### Collections
+#### [Collections][]
 - Arraylist (default Collection)
 - Hashmap	(default Map)
 - HashmapArrayList
 - Scope
 
-### The (De) Serialization Process
+### [The (De) Serialization Process][]
 		
-#### Format Classes, Collections, and Scalar Types
+#### [Format Classes, Collections, and Scalar Types][]
 - Annotate with DBAL
 - If a class, make certain it has a public parameter-less constructor
 
 		
-#### Establishing SimplTypesScope
+#### [Establishing SimplTypesScope][]
 - Required for deserialization
 - List of all classes in the scope that need to be considered
 
-#### Deserialization Hook Strategy
+#### [Deserialization Hook Strategy][]
 
-[id]: http://example.com/ "Optional Title Here"
+[dbal]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#dbal-overview "DBAL Overview"
+[]
+[]
+[]
+[]
