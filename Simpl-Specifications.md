@@ -76,3 +76,5 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
 - List of all classes in the scope that need to be considered
 
 #### Deserialization Hook Strategy
+
+[id]: http://example.com/ "Optional Title Here"
