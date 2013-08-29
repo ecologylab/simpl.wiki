@@ -18,7 +18,7 @@ We use DBAL (or Database Annotation Language) to denote objects, fields, etc. wh
 Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex.
 	
 ### Supported Types
-There are three main categories of types that we support.
+There are three main categories of types that we support: Scalars, Composites, and Collections.
 #### Scalars
 "Scalars" refer to basic and frequently used types in programming. In languages such as Java, this includes primitive data types, as well as references to them, such as the Integer class. Also in this category are a number of types that developers may find convenient. For more information on Scalars click [here][scalarinfo].
 
