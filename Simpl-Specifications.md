@@ -6,9 +6,9 @@
     2. [Composites[composites]
     3. [Collections][collections]
 4. [The (De)Serialization Process][de_serialization_process]
-    1. [Formatting Classes, Scalars, and Collections][]
-    2. 	Establishing a SimplTypesScope][]  
-    3.  The Deserialization Hook Strategy][]
+    1. [Formatting Classes, Scalars, and Collections][formatting]
+    2. 	Establishing a SimplTypesScope][types_scope]  
+    3.  The Deserialization Hook Strategy][deserialization_hook_strat]
 
 ### DBAL overview	
 		
@@ -16,8 +16,8 @@
 - JSON
 - XML
 	
-### [Supported Types][]
-#### [Scalars][]
+### Supported Types
+#### Scalars
 - String
 - String Builder
 - Integer
@@ -55,30 +55,34 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
 - Image
 - Color
 		
-#### [Composites][]
+#### Composites
 - Classes
 			
-#### [Collections][]
+#### Collections
 - Arraylist (default Collection)
 - Hashmap	(default Map)
 - HashmapArrayList
 - Scope
 
-### [The (De) Serialization Process][]
+### The (De) Serialization Process
 		
-#### [Format Classes, Collections, and Scalar Types][]
+#### Format Classes, Collections, and Scalar Types
 - Annotate with DBAL
 - If a class, make certain it has a public parameter-less constructor
 
-		
-#### [Establishing SimplTypesScope][]
+	
+#### Establishing SimplTypesScope
 - Required for deserialization
 - List of all classes in the scope that need to be considered
 
-#### [Deserialization Hook Strategy][]
+#### Deserialization Hook Strategy
 
 [dbal]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#dbal-overview "DBAL Overview"
-[]
-[]
-[]
-[]
+[supported_serialization_formats]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#supported-serialization-formats
+[supported_types]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#supported-types
+[scalars]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#scalars
+[composites]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#composites
+[de_serialization_process]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#the-de-serialization-process
+[formatting]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#format-classes-collections-and-scalar-types
+[types_scope]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#establishing-simpltypesscope
+[deserialization_hook_strat]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#deserialization-hook-strategy
