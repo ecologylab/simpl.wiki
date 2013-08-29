@@ -18,8 +18,9 @@ We use DBAL (or Database Annotation Language) to denote objects, fields, etc. wh
 Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex.
 	
 ### Supported Types
+There are three main categories of types that we support.
 #### Scalars
-"Scalars" refer to basic and frequently used types in programming. In languages such as Java, this includes primitive data types, as well as references to them, such as the Integer class. 
+"Scalars" refer to basic and frequently used types in programming. In languages such as Java, this includes primitive data types, as well as references to them, such as the Integer class. Also in this category are a number of types that developers may find convenient. For more information on Scalars click [here][scalarinfo].
 
 Types we support as scalars are:
 - String
@@ -38,7 +39,6 @@ Types we support as scalars are:
 - Reference Short
 - Char
 - Reference Char
-	
 - URL
 - ParsedURL
 - File
@@ -97,3 +97,4 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
 [types_scope]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#establishing-simpltypesscope
 [deserialization_hook_strat]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#deserialization-hook-strategy
 [deserialization]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#the-deserialization-process
+[scalarinfo]: https://github.com/ecologylab/simpl/blob/master/spec/scalar_types.md
