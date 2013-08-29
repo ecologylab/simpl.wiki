@@ -5,19 +5,23 @@
     1. [Scalars][scalars]
     2. [Composites][composites]
     3. [Collections][collections]
-4. [The (De)Serialization Process][de_serialization_process]
+4. [The Serialization Process][serialization_process]
     1. [Formatting Classes, Scalars, and Collections][formatting]
-    2. [Establishing a SimplTypesScope][types_scope]  
-    3. [The Deserialization Hook Strategy][deserialization_hook_strat]
+5. [The Deserialization Process][deserialization]
+    1. [Establishing a SimplTypesScope][types_scope]  
+    2. [The Deserialization Hook Strategy][deserialization_hook_strat]
 
 ### DBAL overview	
+We use DBAL (or Database Annotation Language) to denote objects, fields, etc. which may be important for SIMPL to recognize.
 		
 ### Supported serialization formats
-- JSON
-- XML
+Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex.
 	
 ### Supported Types
 #### Scalars
+"Scalars" refer to basic and frequently used types in programming. In languages such as Java, this includes primitive data types, as well as references to them, such as the Integer class. 
+
+Types we support as scalars are:
 - String
 - String Builder
 - Integer
@@ -56,20 +60,25 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
 - Color
 		
 #### Composites
-- Classes
+"Composites" refers to any object that is not covered by the list of Scalar types. These are typically programmer-made classes and fields.
+
+    [example]
 			
 #### Collections
+"Collections" refers to any set of Scalar or Composite objects. A collection can be monomorphic or polymorphic, but monomorphic and polymorphic collections are treated slightly differently.
+
 - Arraylist (default Collection)
-- Hashmap	(default Map)
+- Hashmap (default Map)
 - HashmapArrayList
 - Scope
 
-### The (De) Serialization Process
+### The Serialization Process
 		
 #### Format Classes, Collections, and Scalar Types
 - Annotate with DBAL
 - If a class, make certain it has a public parameter-less constructor
 
+### The Deserialization Process
 	
 #### Establishing SimplTypesScope
 - Required for deserialization
@@ -83,7 +92,8 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
 [scalars]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#scalars
 [composites]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#composites
 [collections]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#collections
-[de_serialization_process]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#the-de-serialization-process
+[serialization_process]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#the-serialization-process
 [formatting]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#format-classes-collections-and-scalar-types
 [types_scope]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#establishing-simpltypesscope
 [deserialization_hook_strat]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#deserialization-hook-strategy
+[deserialization]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#the-deserialization-process
