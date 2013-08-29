@@ -7,8 +7,8 @@
     3. [Collections][collections]
 4. [The (De)Serialization Process][de_serialization_process]
     1. [Formatting Classes, Scalars, and Collections][formatting]
-    2. 	Establishing a SimplTypesScope][types_scope]  
-    3.  The Deserialization Hook Strategy][deserialization_hook_strat]
+    2. [Establishing a SimplTypesScope][types_scope]  
+    3. [The Deserialization Hook Strategy][deserialization_hook_strat]
 
 ### DBAL overview	
 		
