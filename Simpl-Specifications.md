@@ -12,7 +12,7 @@
     2. [The Deserialization Hook Strategy][deserialization_hook_strat]
 
 ### DBAL overview	
-We use DBAL (or Database Annotation Language) to denote objects, fields, etc. which may be important for SIMPL to recognize.
+We use DBAL (or Database Annotation Language) to denote objects, fields, etc. which may be important for SIMPL to recognize. Any type which you intend to serialize or deserialize should be annotated accordingly.
 		
 ### Supported serialization formats
 Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex.
@@ -65,7 +65,7 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
     [example]
 			
 #### Collections
-"Collections" refers to any set of Scalar or Composite objects. A collection can be monomorphic or polymorphic, but monomorphic and polymorphic collections are treated slightly differently.
+"Collections" refers to any set of Scalar or Composite objects. Simpl supports monomorphic and polymorphic collections.
 
 - Arraylist (default Collection)
 - Hashmap (default Map)
@@ -85,6 +85,7 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
 - List of all classes in the scope that need to be considered
 
 #### Deserialization Hook Strategy
+Deserialization Hook Strategies are optional additions to the deserialization process, which execute code before, during, or after deserialization.
 
 [dbal]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#dbal-overview "DBAL Overview"
 [supported_serialization_formats]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#supported-serialization-formats
