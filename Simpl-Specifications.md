@@ -55,7 +55,7 @@ DBAL annotations in a class should be added on the line immediately preceding th
 	    }
     }
 
-    
+-TABLE OF ANNOTATIONS FOR QUICK REFERENCE    
 
 ### Supported serialization formats
 Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex.
