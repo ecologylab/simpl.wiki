@@ -16,7 +16,7 @@
 
 S.IM.PL stands for Support for Information Mapping across Programming Languages. It is a system that allows developers to take persistent data in a language, serialize it into a string, and then deserialize the string into data in another language. The ability to do this greatly increases the useability of code across, and from, multiple systems. For example, a database of C++ objects might be difficult to use with Java, but with S.IM.PL, we can serialize the objects into formatted strings, and deserialize them in Java for portability. While it may be possible to manually reconstruct each object, the S.IM.PL approach is, well, simpler.
 
-S.IM.PL is important because it facilitates _communication_. It breaks barriers between languages that could greatly hinder development for projects.
+S.IM.PL is important because it facilitates _communication_ across systems. It breaks barriers between programming languages that could greatly hinder development for projects.
 
 *) cross-language type system
          + generation of object type declarations in multiple languages
@@ -31,7 +31,30 @@ S.IM.PL is important because it facilitates _communication_. It breaks barriers 
 
 ### DBAL overview	
 We use DBAL (or Database Annotation Language) to denote objects, fields, etc. which may be important for SIMPL to recognize. Any type which you intend to serialize or deserialize should be annotated accordingly.
+    
+DBAL annotations in a class should be added on the line immediately preceding the attribute you want to annotate. The example below shows a very basic composite object, containing two scalar objects (scalarA and scalarB) which must be annotated with "@simpl_scalar" before S.IM.PL will recognize them as fields of the class basicComposite.
+
     //Example:
+    package ecologylab.fundamental;
+
+    import ecologylab.serialization.annotations.simpl_scalar;
+
+    public class basicComposite {
+	
+	@simpl_scalar
+	public Integer scalarA;
+	@simpl_scalar
+	public int scalarB;
+	
+	public basicComposite(){}
+
+	public basicComposite(int i)
+	{
+		this.scalarA = i;
+		this.scalarB = i+1;
+	}
+    }
+
     
 
 ### Supported serialization formats
