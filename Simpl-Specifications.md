@@ -55,7 +55,35 @@ DBAL annotations in a class should be added on the line immediately preceding th
 	    }
     }
 
--TABLE OF ANNOTATIONS FOR QUICK REFERENCE    
+-TABLE OF ANNOTATIONS FOR QUICK REFERENCE 
+In addition to the table below, S.IM.PL also supports the creation and use of custom tags. The tags in the table are those that are already implemented.
+    - bibtex-key
+    - bibtex-tag
+    - bibtex_type
+    - DbHint
+    - FieldUsage
+    - Hint
+    - simpl_classes
+    - simpl_collection
+    - simpl_composite_as_scalar
+    - simpl_composite
+    - simpl_db
+    - simpl_descriptor-classes
+    - simpl_exclude_usage
+    - simpl_filter
+    - simpl_format
+    - simpl_hints
+    - simpl_inherit_parent_tag
+    - simpl_inherit
+    - simpl_map_key_field
+    - simpl_map
+    - simpl_nowrap
+    - simpl_other_tags
+    - simpl_scalar
+    - simpl_scope
+    - simpl_tag
+    - simpl_use_equals_equals
+    - simpl_wrap
 
 ### Supported serialization formats
 Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex.
