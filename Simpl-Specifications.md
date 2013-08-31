@@ -32,27 +32,29 @@ S.IM.PL is important because it facilitates _communication_ across systems. It b
 ### DBAL overview	
 We use DBAL (or Database Annotation Language) to denote objects, fields, etc. which may be important for SIMPL to recognize. Any type which you intend to serialize or deserialize should be annotated accordingly.
     
-DBAL annotations in a class should be added on the line immediately preceding the attribute you want to annotate. The example below shows a very basic composite object, containing two scalar objects (scalarA and scalarB) which must be annotated with "@simpl_scalar" before S.IM.PL will recognize them as fields of the class basicComposite.
+DBAL annotations in a class should be added on the line immediately preceding the attribute you want to annotate. The example below shows a very basic composite object, containing two scalar objects (scalarA and scalarB) which must be annotated with "@simpl_scalar" before S.IM.PL will recognize them as S.IM.PL objects and serialize/deserialize them with the parent object.
 
-    //Example:
+    //Example: basicComposite.java
     package ecologylab.fundamental;
 
     import ecologylab.serialization.annotations.simpl_scalar;
 
     public class basicComposite {
 	
-	@simpl_scalar
-	public Integer scalarA;
-	@simpl_scalar
-	public int scalarB;
+	    @simpl_scalar
+	    public Integer scalarA;
+    
+	    @simpl_scalar
+	    public int scalarB;
 	
-	public basicComposite(){}
+    
+	    public basicComposite(){}
 
-	public basicComposite(int i)
-	{
-		this.scalarA = i;
-		this.scalarB = i+1;
-	}
+	    public basicComposite(int i)
+	    {
+	    	this.scalarA = i;
+	    	this.scalarB = i+1;
+	    }
     }
 
     
@@ -107,9 +109,15 @@ github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
 - Color
 		
 #### Composites
-"Composites" refers to any object that is not covered by the list of Scalar types. These are typically programmer-made classes and fields.
+"Composites" refers to any object that is not covered by the list of Scalar types. These are typically programmer-made classes and fields. 
+
+##### Recursion and Self-Reference
+It is important to recognize that composite objects frequently contain other composites, scalars, and lists. This means that when a composite object is serialized, it must first serialize all of the contained types (and thus, must first serialize all of their contained types, and so on). All contained types will be recursively serialized starting with the innermost object.
+The example [above][dbal] showed a composite containing two scalars, but S.IM.PL also supports self-reference loops among series of composites. The following example shows two composite objects that mutually reference each other.
 
     [example]
+
+In this example, if classA is called to be serialized first, the scalar intx will first be serialized, followed by classB. The object classB contains the scalar inty, and an instance of classA. S.IM.PL recognizes that this is the same classA we were initially trying to serialize, so it instead puts a reference there to the original object, which allows us to serialize recursive objects.
 			
 #### Collections
 "Collections" refers to any set of Scalar or Composite objects. Simpl supports monomorphic and polymorphic collections.
