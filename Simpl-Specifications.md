@@ -16,7 +16,7 @@
 
 S.IM.PL stands for Support for Information Mapping across Programming Languages. It is a system that allows developers to take persistent data in a language, serialize it into a string, and then deserialize the string into data in another language. The ability to do this greatly increases the useability of code across, and from, multiple systems. For example, a database of C++ objects might be difficult to use with Java, but with S.IM.PL, we can serialize the objects into formatted strings, and deserialize them in Java for portability. While it may be possible to manually reconstruct each object, the S.IM.PL approach is, well, simpler.
 
-S.IM.PL is important because it facilitates _communication_ across systems. It breaks barriers between programming languages that could greatly hinder development for projects.
+S.IM.PL is important because it facilitates _communication_ across systems. It breaks barriers between programming languages that could greatly hinder development for projects. Moreover, it is consistent, in that an identical object which is part of a class across two languages with the same name, fields, etc. should serialize from both languages into the same string, and deserialize into a copy of the original object.
 
 *) cross-language type system
          + generation of object type declarations in multiple languages
@@ -26,8 +26,6 @@ S.IM.PL is important because it facilitates _communication_ across systems. It b
        + fine grained control
 
 *) markup of source documents with annotations specifies what classes and fields get specified how
-
-*) SimplTypeScopes gather together sets of annotated classes.
 
 ### DBAL overview	
 We use DBAL (or Database Annotation Language) to denote objects, fields, etc. which may be important for SIMPL to recognize. Any type which you intend to serialize or deserialize should be annotated accordingly.
@@ -72,6 +70,7 @@ We split scalars up into three basic types: The Core, Extended, and Custom scala
 
 
 Types we support as scalars are:
+(From https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java)
 - String
 - String Builder
 - Integer
@@ -86,6 +85,8 @@ Types we support as scalars are:
 - Reference Double
 - Short
 - Reference Short
+- Byte
+- Reference Byte
 - Char
 - Reference Char
 - URL
@@ -104,9 +105,20 @@ Types we support as scalars are:
 
 (mentioned by https:
 github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
-- Byte
-- Image
-- Color
+Core Types:
+- Integer (y)
+- Short (y)
+- Double (y)
+- Float (y)
+- String (y)
+- Char (y)
+- Byte (y)
+
+Extended Types:
+- ParsedURL (y)
+- File (y)
+- Image (y)
+- Color (y)
 		
 #### Composites
 "Composites" refers to any object that is not covered by the list of Scalar types. These are typically programmer-made classes and fields. 
