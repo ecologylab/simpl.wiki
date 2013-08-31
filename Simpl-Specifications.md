@@ -129,18 +129,21 @@ In this example, if classA is called to be serialized first, the scalar intx wil
 
 ### The Serialization Process
 		
-#### Format Classes, Collections, and Scalar Types
-- Annotate with DBAL
-- If a class, make certain it has a public parameter-less constructor
+#### Format Composites, Collections, and Scalar Types
+Before an object can be serialized, it must have a couple of features above and beyond a normal object. As stated above, before serializing an composite or collection into a string, all of the related class fields or collection items must be annotated appropriately using the [DBAL][dbal].
+-If the object to be serialized is a class, make certain it has a public parameter-less constructor.
+(Getter and setter methods for all fields?)
 
 ### The Deserialization Process
 	
 #### Establishing SimplTypesScope
-- Required for deserialization
-- List of all classes in the scope that need to be considered
+In order for S.IM.PL to properly deserialize a string, it has to first know what to look for. We don't need to be concerned about scalar types, since S.IM.PL is already aware of them, and similarly, the established collection types are fine. However, every composite that you might be expecting to receive in the process of deserialization should be added to the "scope of considered classes", which we refer to as the SimplTypesScope.
+
+A SimplTypesScope can easily be thought of as a set of DBAL annotated classes, through which S.IM.PL can search for matches to the object to be deserialized.
+
 
 #### Deserialization Hook Strategy
-Deserialization Hook Strategies are optional additions to the deserialization process, which execute code before, during, or after deserialization. 
+Deserialization Hook Strategies are optional additions to the deserialization process, which execute code before, during, or after deserialization (with the PreHook, InHook, and PostHook processes). A good example of when this might be needed, would be if after deserializing each in a series of objects, you wanted to add the objects to a database. The PostHook option would allow this functionality to be added by the user.
 
 [dbal]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#dbal-overview "DBAL Overview"
 [supported_serialization_formats]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#supported-serialization-formats
