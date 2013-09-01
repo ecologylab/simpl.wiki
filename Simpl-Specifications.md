@@ -97,6 +97,8 @@ We split scalars up into three basic types: The Core, Extended, and Custom scala
 
 Core types are [https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java defined here].
 
+[https://github.com/ecologylab/bigsemantics/wiki (Wiki)]
+
 Types we support as scalars are:
 
 - Primitives
