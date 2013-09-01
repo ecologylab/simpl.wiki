@@ -105,7 +105,6 @@ Types we support as scalars are:
 - int, Integer; long, Long; short, Short; byte, Byte;
 - float, Float; double, Double;
 - Enumerated;
--
 - More Fundamentals
 -
 - String, String Builder; char, Char;
@@ -114,8 +113,8 @@ Types we support as scalars are:
 - Color
 - URL, ParsedURL;
 - File
--
 - Array Data as Scalar
+-
 - Image
 - Binary Data
 
