@@ -104,14 +104,15 @@ Types we support as scalars are:
 - boolean, Boolean;
 - int, Integer; long, Long; short, Short; byte, Byte;
 - float, Float; double, Double;
-- Enumerated
+- Enumerated;
 -
 - More Fundamentals
+-
 - String, String Builder; char, Char;
 - UUID
 - Date
 - Color
-- URL; ParsedURL;
+- URL, ParsedURL;
 - File
 -
 - Array Data as Scalar
