@@ -38,10 +38,10 @@ Here is a brief list of projects that S.IM.PL has been used on:
 * combInformation [http://ecologylab.net/old/index.html (Website)] An agent-supported curation tool to help users come up with ideas from the web. 
 * Trans-Surface Interaction: All of our trans-surface interaction work leverages S.IM.PL as a data layer to communicate between Android/iOS devices and servers. [http://ecologylab.net/research/transSurfaceInteraction.html Videos and papers are here].
 
-If you have written a project that uses S.IM.PL, feel free to contact us and we'll add it to the list!
+If you have written a project that uses S.IM.PL, contact us and we'll add it to the list!
 
 ==Getting Started==
-To get started, [[Check out code and set up development environment | Check out code and set up a development environment.]] and then work through a introductory overview and tutorial about S.IM.PL  [[Tutorial: From Types to Descriptions to Formats, and Back Again! (A SIMPL overview) | here.]]
+To get started, [[Check out code and set up development environment | Check out code and set up a development environment.]] and then work through the introductory overview and tutorial about S.IM.PL  [[Tutorial: From Types to Descriptions to Formats, and Back Again! (A SIMPL overview) | here.]]
 
 We are in the process of writing more detailed tutorials about S.IM.PL (both about using and reimplementing it!) If you have any general questions that haven't been answered by the Overview, consider browsing our [[Tutorials]]. If that hasn't solved your problems or answered your questions, [[Contact us]] and we'll write up a tutorial just for you! (Chances are, other people have the same questions!) 
 
@@ -49,7 +49,7 @@ We are in the process of writing more detailed tutorials about S.IM.PL (both abo
 S.IM.PL has been implemented in the following languages. If you have created an implementation, feel free to share the link with us and we'll place it here! If you are interested in implementing S.IM.PL, peruse some of our documentation and feel free to contact us! 
 
 ===Java===
-Our reference implementation of S.IM.PL is written in Java. We've leveraged this implementation for some of our lab's prior research, such as InfoComposer and Combinformation. You can access the code [https://github.com/ecologylab/simplJava here].
+Our reference implementation of S.IM.PL is written in Java. We've leveraged this implementation for some of our lab's prior research, such as InfoComposer and combinFormation. You can access the code [https://github.com/ecologylab/simplJava here].
 
 ===C#===
 We also maintain an implementation of S.IM.PL written in C#. That can be accessed from [https://github.com/ecologylab/ecologylabFundamental.NET Github] as well. 
