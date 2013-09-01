@@ -99,18 +99,22 @@ We split scalars up into three basic types: The Core, Extended, and Custom scala
 
 Types we support as scalars are:
 (From https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java)
-- String, String Builder; char, Char;
+-
+- Primitives
 - boolean, Boolean;
 - int, Integer; long, Long; short, Short; byte, Byte;
 - float, Float; double, Double;
-- URL; ParsedURL;
 - Enumerated
 -
+- More Fundamentals
+- String, String Builder; char, Char;
 - UUID
 - Date
 - Color
--
+- URL; ParsedURL;
 - File
+-
+- Array Data as Scalar
 - Image
 - Binary Data
 
