@@ -99,54 +99,21 @@ We split scalars up into three basic types: The Core, Extended, and Custom scala
 
 Types we support as scalars are:
 (From https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java)
-- String
-- String Builder
-- Integer
-- Reference Integer
-- Long
-- Reference Long
-- Boolean
-- Reference Boolean
-- Float
-- Reference Float
-- Double
-- Reference Double
-- Short
-- Reference Short
-- Byte
-- Reference Byte
-- Char
-- Reference Char
-- URL
-- ParsedURL
-- File
-- Binary Data
+- String, String Builder; char, Char;
+- boolean, Boolean;
+- int, Integer; long, Long; short, Short; byte, Byte;
+- float, Float; double, Double;
+- URL; ParsedURL;
+- Enumerated
+-
 - UUID
 - Date
-- Scalar Type
-- Collection Type
-- Pattern
-- Enumerated
-- Class
-- Field
-- Composite as Scalar
+- Color
+-
+- File
+- Image
+- Binary Data
 
-(mentioned by https:
-github.com/ecologylab/simpl/blob/master/spec/scalar_types.md)
-Core Types:
-- Integer (y)
-- Short (y)
-- Double (y)
-- Float (y)
-- String (y)
-- Char (y)
-- Byte (y)
-
-Extended Types:
-- ParsedURL (y)
-- File (y)
-- Image (y)
-- Color (y)
 		
 #### Composites
 "Composites" refers to any object that is not covered by the list of Scalar types. These are typically programmer-made classes and fields. 
