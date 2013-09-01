@@ -28,9 +28,9 @@ S.IM.PL is important because it facilitates _communication_ across systems. It b
 *) markup of source documents with annotations specifies what classes and fields get specified how
 
 ### DBAL overview	
-We use DBAL (or Database Annotation Language) to denote objects, fields, etc. which may be important for SIMPL to recognize. Any type which you intend to serialize or deserialize should be annotated accordingly.
+We use DBAL (or Database Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly.
     
-DBAL annotations in a class should be added on the line immediately preceding the attribute you want to annotate. The example below shows a very basic composite object, containing two scalar objects (scalarA and scalarB) which must be annotated with "@simpl_scalar" before S.IM.PL will recognize them as S.IM.PL objects and serialize/deserialize them with the parent object.
+DBAL annotations in a class should be added to your source code at the beginning of any field declaration that you want to SIMPL to utilize. The example below shows a very basic composite object, containing two scalar objects (scalarA and scalarB) which must be annotated with "@simpl_scalar" before S.IM.PL will recognize them as S.IM.PL objects and serialize/deserialize them with the parent object.
 
     //Example: basicComposite.java
     package ecologylab.fundamental;
@@ -56,7 +56,15 @@ DBAL annotations in a class should be added on the line immediately preceding th
     }
 
 -TABLE OF ANNOTATIONS FOR QUICK REFERENCE 
-In addition to the table below, S.IM.PL also supports the creation and use of custom tags. The tags in the table are those that are already implemented.
+    - simpl_scalar
+    - simpl_composite
+    - simpl_collection
+    - simpl_map
+    - simpl_wrap
+    - simpl_nowrap
+    - simpl_scope
+    - simpl_format
+    - simpl_tag
     - bibtex-key
     - bibtex-tag
     - bibtex_type
@@ -64,26 +72,17 @@ In addition to the table below, S.IM.PL also supports the creation and use of cu
     - FieldUsage
     - Hint
     - simpl_classes
-    - simpl_collection
     - simpl_composite_as_scalar
-    - simpl_composite
     - simpl_db
     - simpl_descriptor-classes
     - simpl_exclude_usage
     - simpl_filter
-    - simpl_format
     - simpl_hints
     - simpl_inherit_parent_tag
     - simpl_inherit
     - simpl_map_key_field
-    - simpl_map
-    - simpl_nowrap
     - simpl_other_tags
-    - simpl_scalar
-    - simpl_scope
-    - simpl_tag
     - simpl_use_equals_equals
-    - simpl_wrap
 
 ### Supported serialization formats
 Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex.
@@ -95,9 +94,7 @@ When we say "scalars", we refer to basic and frequently used types in programmin
 
 We split scalars up into three basic types: The Core, Extended, and Custom scalars. The Core scalars are those that _at minimum_ must be included in any implementation of Simpl. Without the these implemented, Simpl will be missing, well, it's "core" functionality. 
 
-* Core types are [https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java defined here].
-
-* [https://github.com/ecologylab/bigsemantics/wiki (Wiki)]
+Core types are [https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java defined here].
 
 Types we support as scalars are:
 
@@ -121,7 +118,8 @@ Types we support as scalars are:
 
 		
 #### Composites
-"Composites" refers to any object that is not covered by the list of Scalar types. These are typically programmer-made classes and fields. 
+"Composite" refers to any abstract data type, consisting of multiple fields.
+In object-oriented programming languages, such as C++, Java, and C#, composite programmer-made classes and fields. 
 
 ##### Recursion and Self-Reference
 It is important to recognize that composite objects frequently contain other composites, scalars, and lists. This means that when a composite object is serialized, it must first serialize all of the contained types (and thus, must first serialize all of their contained types, and so on). All contained types will be recursively serialized starting with the innermost object.
@@ -149,7 +147,7 @@ Before an object can be serialized, it must have a couple of features above and 
 ### The Deserialization Process
 	
 #### Establishing SimplTypesScope
-In order for S.IM.PL to properly deserialize a string, it has to first know what to look for. We don't need to be concerned about scalar types, since S.IM.PL is already aware of them, and similarly, the established collection types are fine. However, every composite that you might be expecting to receive in the process of deserialization should be added to the "scope of considered classes", which we refer to as the SimplTypesScope.
+In order for S.IM.PL to properly deserialize a string, it has to first know what to look for. We don't need to be concerned about scalar types, since S.IM.PL is already aware of them, and similarly, the established collection types are fine. However, every composite that you might be expecting to receive in the process of deserialization must be added to the "scope of considered classes", which we refer to as the SimplTypesScope.
 
 A SimplTypesScope can easily be thought of as a set of DBAL annotated classes, through which S.IM.PL can search for matches to the object to be deserialized.
 
