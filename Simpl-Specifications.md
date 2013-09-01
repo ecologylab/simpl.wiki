@@ -95,11 +95,10 @@ When we say "scalars", we refer to basic and frequently used types in programmin
 
 We split scalars up into three basic types: The Core, Extended, and Custom scalars. The Core scalars are those that _at minimum_ must be included in any implementation of Simpl. Without the these implemented, Simpl will be missing, well, it's "core" functionality. 
 
-
+[https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java Core types are defined here.]
 
 Types we support as scalars are:
-(From https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java)
--
+
 - Primitives
 - boolean, Boolean;
 - int, Integer; long, Long; short, Short; byte, Byte;
