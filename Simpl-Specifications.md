@@ -28,7 +28,7 @@ S.IM.PL is important because it facilitates _communication_ across systems. It b
 *) markup of source documents with annotations specifies what classes and fields get specified how
 
 ### DBAL overview	
-We use DBAL (or Database Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly.
+We use DBAL (or Database Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly. The annotations are made available at runtime through reflection.
     
 DBAL annotations in a class should be added to your source code at the beginning of any field declaration that you want to SIMPL to utilize. The example below shows a very basic composite object, containing two scalar objects (scalarA and scalarB) which must be annotated with "@simpl_scalar" before S.IM.PL will recognize them as S.IM.PL objects and serialize/deserialize them with the parent object.
 
@@ -56,10 +56,27 @@ DBAL annotations in a class should be added to your source code at the beginning
     }
 
 -TABLE OF ANNOTATIONS FOR QUICK REFERENCE 
-    - simpl_scalar
-    - simpl_composite
-    - simpl_collection
-    - simpl_map
+General Tags
+
+|Tag Name         | Purpose | Description |
+|:---------------:|:-------:|:------------|
+|simpl_scalar     |         |             |
+|simpl_composite  |         |             |
+|simpl_collection |         |             |
+|simpl_map        |         |             |
+
+Formatting Tags
+
+Misc. Tags
+
+|Tag Name         | Purpose | Description |
+|:---------------:|:-------:|:------------|
+|simpl_scalar     |         |             |
+|simpl_composite  |         |             |
+|simpl_collection |         |             |
+|simpl_map        |         |             |    
+
+
     - simpl_wrap
     - simpl_nowrap
     - simpl_scope
@@ -85,10 +102,10 @@ DBAL annotations in a class should be added to your source code at the beginning
     - simpl_use_equals_equals
 
 ### Supported serialization formats
-Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex.
+Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex. If S.IM.PL support is extended to other programming languages, we strongly encourage support for at least JSON and XML, as that will allow interaction with current implementations of S.IM.PL.
 	
 ### Supported Types
-There are three main categories of types that we support: Scalars, Composites, and Collections.
+There are three main categories of types that we support: Scalars, Composites, and Collections. 
 #### Scalars
 When we say "scalars", we refer to basic and frequently used types in programming. In languages such as Java, this includes primitive data types, as well as references to them, such as the Integer class. Also in this category are a number of types that developers may find convenient, such as Color and ParsedURL. 
 
