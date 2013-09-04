@@ -16,7 +16,7 @@
 
 S.IM.PL stands for Support for Information Mapping across Programming Languages. It is a system that allows developers to take persistent data in a language, serialize it into a string, and then deserialize the string into data in another language. The ability to do this greatly increases the useability of code across, and from, multiple systems. For example, a database of C++ objects might be difficult to use with Java, but with S.IM.PL, we can serialize the objects into formatted strings, and deserialize them in Java for portability. While it may be possible to manually reconstruct each object, the S.IM.PL approach is, well, simpler.
 
-S.IM.PL is important because it facilitates _communication_ across systems. It breaks barriers between programming languages that could greatly hinder development for projects. Moreover, it is consistent, in that an identical object which is part of a class across two languages with the same name, fields, etc. should serialize from both languages into the same string, and deserialize into a copy of the original object.
+S.IM.PL is important because it facilitates _communication_ across systems. It breaks barriers between programming languages that could greatly hinder development for projects. Moreover, it is consistent, in that an identical object which is part of a class across two languages with the same name, fields, etc. should serialize from both languages into the same string, and deserialize into a copy of the original object. 
 
 *) cross-language type system
          + generation of object type declarations in multiple languages
@@ -56,39 +56,36 @@ DBAL annotations in a class should be added to your source code at the beginning
     }
 
 -TABLE OF ANNOTATIONS FOR QUICK REFERENCE 
-General Tags
+##### General Tags
+These tags are required for a field to be recognized as de/serializable. They should be placed at the beginning of the declaration of the field. This allows S.IM.PL to detect which fields are important, and treat the appropriately.
 
-|Tag Name         | Purpose | Description |
-|:---------------:|:-------:|:------------|
-|simpl_scalar     |         |             |
-|simpl_composite  |         |             |
-|simpl_collection |         |             |
-|simpl_map        |         |             |
+|Tag Name         | Purpose | Notes |
+|:------------------:|:-------:|:------------|
+|@simpl_scalar     | Declares that a scalar-typed field should be de/serialized.||
+|@simpl_composite [SIMPLClasses]|[SIMPLScope]  |         |             |
+|@simpl_collection( _["TagName"]_) |         |             |
+|@simpl_map        |         |             |
 
-Formatting Tags
+##### Formatting Tags
+These tags allow fine-grained control over the serialization process by the user. Adding these tags to the beginning of a declaration allows control over a specific behavior during the de/serialization process.
 
 Misc. Tags
 
-|Tag Name         | Purpose | Description |
+|Tag Name         | Purpose | Notes |
 |:---------------:|:-------:|:------------|
-|simpl_scalar     |         |             |
-|simpl_composite  |         |             |
-|simpl_collection |         |             |
-|simpl_map        |         |             |    
-
-
-    - simpl_wrap
-    - simpl_nowrap
-    - simpl_scope
+|@simpl_wrap | Makes sure the field is serialized as a child of a parent object. In collections and composites, it determines whether the outer composite or the containing collection are serialized.|             |
+|@simpl_nowrap | The opposite of @simpl_wrap, this tag makes sure the field is not serialized as the child of a parent object.
+|@simpl_scope | Allows dynamic specification of a polymorphic set of classes through a _type system scope_. | Requires, as a parameter, a unique identifier of a registered type system scope data structure.|
+|@simpl_classes | Statically specifies a set of classes to consider for an Object's _Type_ at runtime. |
+|
     - simpl_format
     - simpl_tag
-    - bibtex-key
-    - bibtex-tag
-    - bibtex_type
-    - DbHint
-    - FieldUsage
-    - Hint
-    - simpl_classes
+      - bibtex-key
+      - bibtex-tag
+      - bibtex_type
+      - DbHint
+      - FieldUsage
+      - Hint
     - simpl_composite_as_scalar
     - simpl_db
     - simpl_descriptor-classes
@@ -129,7 +126,7 @@ Types we support as scalars are:
 - URL, ParsedURL;
 - File
 - Array Data as Scalar
--
+- 
 - Image
 - Binary Data
 
@@ -160,6 +157,8 @@ In this example, if classA is called to be serialized first, the scalar intx wil
 Before an object can be serialized, it must have a couple of features above and beyond a normal object. As stated above, before serializing an composite or collection into a string, all of the related class fields or collection items must be annotated appropriately using the [DBAL][dbal].
 -If the object to be serialized is a class, make certain it has a public parameter-less constructor.
 (Getter and setter methods for all fields?)
+
+#### Parsing
 
 ### The Deserialization Process
 	
