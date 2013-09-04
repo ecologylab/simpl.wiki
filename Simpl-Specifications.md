@@ -68,13 +68,14 @@ DBAL annotations in a class should be added to your source code at the beginning
 ##### General Tags
 These tags are required for a field to be recognized as de/serializable. They should be placed at the beginning of the declaration of the field. This allows S.IM.PL to detect which fields are important, and treat the appropriately.
 
-|Tag Name         | Purpose | Notes |
+|Tag Name         | Purpose | Parameters |
 |:------------------:|:-------:|:------------|
-|@simpl_scalar     | Declares that a scalar-typed field should be de/serialized.||
-|@simpl_composite [SIMPLClasses]|[SIMPLScope] <Polymorphic cases, new subsection> |         |             |
+|@simpl_scalar     | Declares that a scalar-typed field should be de/serialized.| <None> |
+|@simpl_composite [SIMPLClasses]/[SIMPLScope] <Polymorphic cases, new subsection> |         |             |
 |@simpl_collection( _["TagName"]_) |         |             |
 |@simpl_map        |         |             |
 |@simpl_inherit (important)|||
+
 ##### Formatting Tags
 These tags allow fine-grained control over the serialization process by the user. Adding these tags to the beginning of a declaration allows control over a specific behavior during the de/serialization process.
 
@@ -85,21 +86,22 @@ These tags allow fine-grained control over the serialization process by the user
 |@simpl_nowrap | The opposite of @simpl_wrap, this tag makes sure the field is not serialized as the child of a parent object.
 |@simpl_scope | Allows dynamic specification of a polymorphic set of classes through a _type system scope_. | Requires, as a parameter, a unique identifier of a registered type system scope data structure.|
 |@simpl_classes | Statically specifies a set of classes to consider for an Object's _Type_ at runtime. |
-|
+|@simpl_tag | allows the user to explicitly assign a tag name for a field or class.|
+|@simpl_format||
+|@simpl_other_tags|(multiple tags of this class/field. "simpl_tag" is primary, will always serialize to it. other_tags can be used only for deserialization. Like aliases. )|
+|@Hint||
+|@simpl_Hints (related to @Hint)||
 
-    - simpl_format    
-    - simpl_tag | allows the user to explicitly assign a tag name for a field or class.
-    - simpl_other_tags b(multiple tags of this class/field. "simpl_tag" is primary, will always serialize to it. other_tags can be used only for deserialization. Like aliases. )
-      - Hint   
-    - simpl_hints
+#### Miscellaneous Tags
 
-    - simpl_composite_as_scalar
-    - simpl_descriptor-classes
-    - simpl_filter (can maybe take this out)
-    - simpl_inherit_parent_tag
-
-    - simpl_map_key_field
-    - simpl_use_equals_equals
+|Tag Name         | Purpose | Notes |
+|:---------------:|:-------:|:------------|
+|simpl_composite_as_scalar||
+|simpl_descriptor-classes||
+|simpl_filter (can maybe take this out)||
+|simpl_inherit_parent_tag||
+|simpl_map_key_field||
+|simpl_use_equals_equals||
 
 ### Supported serialization formats
 Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex. If S.IM.PL support is extended to other programming languages, we strongly encourage support for at least JSON and XML, as that will allow interaction with current implementations of S.IM.PL.
