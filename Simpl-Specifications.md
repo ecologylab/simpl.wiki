@@ -132,16 +132,61 @@ Types we support as scalars are:
 
 		
 #### Composites
-"Composite" refers to any abstract data type, consisting of multiple fields.
+"Composite" refers to any abstract data type, consisting of multiple fields, including scalars and even other composites.
 In object-oriented programming languages, such as C++, Java, and C#, composite programmer-made classes and fields. 
 
 ##### Recursion and Self-Reference
-It is important to recognize that composite objects frequently contain other composites, scalars, and lists. This means that when a composite object is serialized, it must first serialize all of the contained types (and thus, must first serialize all of their contained types, and so on). All contained types will be recursively serialized starting with the innermost object.
+It is important to recognize that composite objects frequently contain other composites, scalars, and collections. This means that when a composite object is serialized, it must first serialize all of the contained types (and thus, must first serialize all of their contained types, and so on). All contained types will be recursively serialized starting with the innermost object.
 The example [above][dbal] showed a composite containing two scalars, but S.IM.PL also supports self-reference loops among series of composites. The following example shows two composite objects that mutually reference each other.
 
-    [example]
+    package legacy.tests.graph;
 
-In this example, if classA is called to be serialized first, the scalar intx will first be serialized, followed by classB. The object classB contains the scalar inty, and an instance of classA. S.IM.PL recognizes that this is the same classA we were initially trying to serialize, so it instead puts a reference there to the original object, which allows us to serialize recursive objects.
+    import legacy.tests.TestCase;
+    import legacy.tests.TestingUtils;
+    import ecologylab.serialization.SIMPLTranslationException;
+    import ecologylab.serialization.SimplTypesScope;
+    import ecologylab.serialization.annotations.simpl_composite;
+    import ecologylab.serialization.annotations.simpl_inherit;
+    import ecologylab.serialization.annotations.simpl_scalar;
+    
+    @simpl_inherit
+    public class ClassA implements TestCase
+    {
+    	@simpl_scalar
+    	private int	x;
+    
+    	@simpl_composite
+    	private ClassB	classB;
+    
+    	public ClassA() {}
+    
+    	public ClassA(int ix, ClassB iclassB)
+    	{
+	    	x = ix;
+	    	classB = iclassB;
+    	}
+    }
+    
+    @simpl_inherit
+    public class ClassB implements TestCase
+    {
+    	@simpl_scalar
+    	private int y;
+    	
+    	@simpl_composite
+    	private ClassA classA;
+    	
+    	public ClassB() {}
+    	
+    	public ClassB(int iy, ClassA iclassA)
+       	{
+    		y = iy;
+    		classA = iclassA;
+    	}
+    }
+
+
+In this example, if classA is called to be serialized first, the scalar 'x' will first be serialized, followed by classB. The object classB contains the scalar 'y', and an instance of ClassA, a composite type. S.IM.PL recognizes that this is the same instance of ClassA we were initially trying to serialize, so it instead puts a reference there to the original object, which allows us to serialize recursively referenced objects.
 			
 #### Collections
 "Collections" refers to any set of Scalar or Composite objects. Simpl supports monomorphic and polymorphic collections.
