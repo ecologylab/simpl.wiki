@@ -1,6 +1,6 @@
 ### Table of Contents
 1. [Introduction][intro]
-2. [Source and Target Languages][]
+2. [Source and Target Languages][languages]
 3. [DBAL overview][dbal]
 4. [Supported serialization formats][supported_serialization_formats]
 5. [Supported Types][supported_types]
@@ -235,3 +235,4 @@ Deserialization Hook Strategies are optional additions to the deserialization pr
 [deserialization]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#the-deserialization-process
 [scalarinfo]: https://github.com/ecologylab/simpl/blob/master/spec/scalar_types.md
 [intro]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#introduction
+[languages]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#source-and-target-languages-fact-check
