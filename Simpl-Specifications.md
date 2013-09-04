@@ -1,14 +1,15 @@
 ### Table of Contents
-1. [Introduction][]
-2. [DBAL overview][dbal]
-3. [Supported serialization formats][supported_serialization_formats]
-4. [Supported Types][supported_types]
+1. [Introduction][intro]
+2. [Source and Target Languages][]
+3. [DBAL overview][dbal]
+4. [Supported serialization formats][supported_serialization_formats]
+5. [Supported Types][supported_types]
     1. [Scalars][scalars]
     2. [Composites][composites]
     3. [Collections][collections]
-5. [The Serialization Process][serialization_process]
+6. [The Serialization Process][serialization_process]
     1. [Formatting Classes, Scalars, and Collections][formatting]
-6. [The Deserialization Process][deserialization]
+7. [The Deserialization Process][deserialization]
     1. [Establishing a SimplTypesScope][types_scope]  
     2. [The Deserialization Hook Strategy][deserialization_hook_strat]
 
@@ -233,3 +234,4 @@ Deserialization Hook Strategies are optional additions to the deserialization pr
 [deserialization_hook_strat]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#deserialization-hook-strategy
 [deserialization]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#the-deserialization-process
 [scalarinfo]: https://github.com/ecologylab/simpl/blob/master/spec/scalar_types.md
+[intro]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#introduction
