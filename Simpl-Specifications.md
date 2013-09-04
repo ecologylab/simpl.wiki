@@ -26,11 +26,14 @@ S.IM.PL is important because it facilitates _communication_ across systems. It b
        + fine grained control
 
 *) markup of source documents with annotations specifies what classes and fields get specified how
-### Source and Target Languages
+
+### Source and Target Languages (Fact check)
+Some languages are much easier for implementing S.IM.PL, and being treated as source languages (that is, where the objects exist originally before serialization). S.IM.PL serialization requires "source" languages to have support for reflection and annotations. Languages such as Java and C# fall within this category. Languages without such support are considered "target" languages, or languages to which data can be deserialized. Languages that fall within this category include Objective-C, Python, JavaScript, and C++.
+
 Currently, S.IM.PL is implemented for the following source and target languages: [TO BE COMPLETED]
 
 ### DBAL overview	
-We use DBAL (or Database Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly. The annotations are made available at runtime through reflection.
+We use DBAL (or Data Binding Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly. The annotations are made available at runtime through reflection.
     
 DBAL annotations in a class should be added to your source code at the beginning of any field declaration that you want to SIMPL to utilize. The example below shows a very basic composite object, containing two scalar objects (scalarA and scalarB) which must be annotated with "@simpl_scalar" before S.IM.PL will recognize them as S.IM.PL objects and serialize/deserialize them with the parent object.
 
