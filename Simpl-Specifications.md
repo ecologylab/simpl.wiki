@@ -26,6 +26,8 @@ S.IM.PL is important because it facilitates _communication_ across systems. It b
        + fine grained control
 
 *) markup of source documents with annotations specifies what classes and fields get specified how
+### Source and Target Languages
+Currently, S.IM.PL is implemented for the following source and target languages: [TO BE COMPLETED]
 
 ### DBAL overview	
 We use DBAL (or Database Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly. The annotations are made available at runtime through reflection.
@@ -210,7 +212,7 @@ Before an object can be serialized, it must have a couple of features above and 
 #### Establishing SimplTypesScope
 In order for S.IM.PL to properly deserialize a string, it has to first know what to look for. We don't need to be concerned about scalar types, since S.IM.PL is already aware of them, and similarly, the established collection types are fine. However, every composite that you might be expecting to receive in the process of deserialization must be added to the "scope of considered classes", which we refer to as the SimplTypesScope.
 
-A SimplTypesScope can easily be thought of as a set of DBAL annotated classes, through which S.IM.PL can search for matches to the object to be deserialized.
+A SimplTypesScope can easily be thought of as a set of DBAL annotated classes, through which S.IM.PL can search for matches to the object to be deserialized. If a S.IM.PL is trying to deserialize an object, it looks through the related SimplTypesScope for a class with the same name and fields and, if it does not find one, it throws an error. For example, if we wanted to deserialize an string representing a "Car" object, but our SimplTypesScope does not contain the "Car" class, S.IM.PL will not know how to deserialize the object into the target language.
 
 
 #### Deserialization Hook Strategy
