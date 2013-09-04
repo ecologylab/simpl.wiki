@@ -30,9 +30,12 @@ S.IM.PL is important because it facilitates _communication_ across systems. It b
 
 ### Source and Target Languages (Fact check)
 Some languages are much easier for implementing S.IM.PL, and being treated as source languages (that is, where the objects exist originally before serialization). S.IM.PL serialization requires "source" languages to have support for reflection and annotations. Languages such as Java and C# fall within this category. Languages without such support are considered "target" languages, or languages to which data can be deserialized. Languages that fall within this category include Objective-C, Python, JavaScript, and C++.
+New data types in a source language.
+
 
 Currently, S.IM.PL is implemented for the following source and target languages: [TO BE COMPLETED]
-
+Java, C#
+Unreleased: Python, Obj C
 ### DBAL overview	
 We use DBAL (or Data Binding Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly. The annotations are made available at runtime through reflection.
     
@@ -68,14 +71,13 @@ These tags are required for a field to be recognized as de/serializable. They sh
 |Tag Name         | Purpose | Notes |
 |:------------------:|:-------:|:------------|
 |@simpl_scalar     | Declares that a scalar-typed field should be de/serialized.||
-|@simpl_composite [SIMPLClasses]|[SIMPLScope]  |         |             |
+|@simpl_composite [SIMPLClasses]|[SIMPLScope] <Polymorphic cases, new subsection> |         |             |
 |@simpl_collection( _["TagName"]_) |         |             |
 |@simpl_map        |         |             |
-
+|@simpl_inherit (important)|||
 ##### Formatting Tags
 These tags allow fine-grained control over the serialization process by the user. Adding these tags to the beginning of a declaration allows control over a specific behavior during the de/serialization process.
 
-Misc. Tags
 
 |Tag Name         | Purpose | Notes |
 |:---------------:|:-------:|:------------|
@@ -84,24 +86,19 @@ Misc. Tags
 |@simpl_scope | Allows dynamic specification of a polymorphic set of classes through a _type system scope_. | Requires, as a parameter, a unique identifier of a registered type system scope data structure.|
 |@simpl_classes | Statically specifies a set of classes to consider for an Object's _Type_ at runtime. |
 |
-    - simpl_format
+
+    - simpl_format    
     - simpl_tag
-      - bibtex-key
-      - bibtex-tag
-      - bibtex_type
-      - DbHint
-      - FieldUsage
-      - Hint
-    - simpl_composite_as_scalar
-    - simpl_db
-    - simpl_descriptor-classes
-    - simpl_exclude_usage
-    - simpl_filter
+    - simpl_other_tags b(multiple tags of this class/field. "simpl_tag" is primary, will always serialize to it. other_tags can be used only for deserialization. Like aliases. )
+      - Hint   
     - simpl_hints
+
+    - simpl_composite_as_scalar
+    - simpl_descriptor-classes
+    - simpl_filter (can maybe take this out)
     - simpl_inherit_parent_tag
-    - simpl_inherit
+
     - simpl_map_key_field
-    - simpl_other_tags
     - simpl_use_equals_equals
 
 ### Supported serialization formats
@@ -190,7 +187,7 @@ The example [above][dbal] showed a composite containing two scalars, but S.IM.PL
     		classA = iclassA;
     	}
     }
-
+    //gRAPH CALLing graph serialization/deserialization.
 
 In this example, if classA is called to be serialized first, the scalar 'x' will first be serialized, followed by classB. The object classB contains the scalar 'y', and an instance of ClassA, a composite type. S.IM.PL recognizes that this is the same instance of ClassA we were initially trying to serialize, so it instead puts a reference there to the original object, which allows us to serialize recursively referenced objects.
 			
@@ -198,6 +195,7 @@ In this example, if classA is called to be serialized first, the scalar 'x' will
 "Collections" refers to any set of Scalar or Composite objects. Simpl supports monomorphic and polymorphic collections.
 
 - Arraylist (default Collection)
+- List<Class>
 - Hashmap (default Map)
 - HashmapArrayList
 - Scope
@@ -209,7 +207,7 @@ Before an object can be serialized, it must have a couple of features above and 
 -If the object to be serialized is a class, make certain it has a public parameter-less constructor.
 (Getter and setter methods for all fields?)
 
-#### Parsing
+#### Parsing (maybe show example?)
 
 ### The Deserialization Process
 	
@@ -221,6 +219,12 @@ A SimplTypesScope can easily be thought of as a set of DBAL annotated classes, t
 
 #### Deserialization Hook Strategy
 Deserialization Hook Strategies are optional additions to the deserialization process, which execute code before, during, or after deserialization (with the PreHook, InHook, and PostHook processes). A good example of when this might be needed, would be if after deserializing each in a series of objects, you wanted to add the objects to a database. The PostHook option would allow this functionality to be added by the user.
+
+# TODO:
+POLYMORPHISM SUBSECTION
+Syntax highlighting Backcode wrapping
+Links to Tutorials
+
 
 [dbal]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#dbal-overview "DBAL Overview"
 [supported_serialization_formats]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#supported-serialization-formats
