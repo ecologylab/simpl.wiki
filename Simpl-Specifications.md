@@ -40,7 +40,7 @@ Unreleased: Python, Obj C
 We use DBAL (or Data Binding Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly. The annotations are made available at runtime through reflection.
     
 DBAL annotations in a class should be added to your source code at the beginning of any field declaration that you want to SIMPL to utilize. The example below shows a very basic composite object, containing two scalar objects (scalarA and scalarB) which must be annotated with "@simpl_scalar" before S.IM.PL will recognize them as S.IM.PL objects and serialize/deserialize them with the parent object.
-
+```java
     //Example: basicComposite.java
     package ecologylab.fundamental;
 
@@ -63,7 +63,7 @@ DBAL annotations in a class should be added to your source code at the beginning
 	    	this.scalarB = i+1;
 	    }
     }
-
+```
 -TABLE OF ANNOTATIONS FOR QUICK REFERENCE 
 ##### General Tags
 These tags are required for a field to be recognized as de/serializable. They should be placed at the beginning of the declaration of the field. This allows S.IM.PL to detect which fields are important, and treat the appropriately.
@@ -88,7 +88,7 @@ These tags allow fine-grained control over the serialization process by the user
 |
 
     - simpl_format    
-    - simpl_tag
+    - simpl_tag | allows the user to explicitly assign a tag name for a field or class.
     - simpl_other_tags b(multiple tags of this class/field. "simpl_tag" is primary, will always serialize to it. other_tags can be used only for deserialization. Like aliases. )
       - Hint   
     - simpl_hints
@@ -141,7 +141,7 @@ In object-oriented programming languages, such as C++, Java, and C#, composite p
 ##### Recursion and Self-Reference
 It is important to recognize that composite objects frequently contain other composites, scalars, and collections. This means that when a composite object is serialized, it must first serialize all of the contained types (and thus, must first serialize all of their contained types, and so on). All contained types will be recursively serialized starting with the innermost object.
 The example [above][dbal] showed a composite containing two scalars, but S.IM.PL also supports self-reference loops among series of composites. The following example shows two composite objects that mutually reference each other.
-
+```java
     package legacy.tests.graph;
 
     import legacy.tests.TestCase;
@@ -165,9 +165,10 @@ The example [above][dbal] showed a composite containing two scalars, but S.IM.PL
     
     	public ClassA(int ix, ClassB iclassB)
     	{
-	    	x = ix;
-	    	classB = iclassB;
+	    	setX(ix);
+	    	setClassB(iclassB);
     	}
+        //Getters and setters omitted for brevity
     }
     
     @simpl_inherit
@@ -183,12 +184,32 @@ The example [above][dbal] showed a composite containing two scalars, but S.IM.PL
     	
     	public ClassB(int iy, ClassA iclassA)
        	{
-    		y = iy;
-    		classA = iclassA;
+    		setY(iy);
+    		setClassA(iclassA);
     	}
+        //Getters and setters omitted for brevity
     }
-    //gRAPH CALLing graph serialization/deserialization.
 
+    @Override
+        public void runTest() throws SIMPLTranslationException
+        {
+    		SimplTypesScope.enableGraphSerialization();
+    
+    	    	ClassA testA = new ClassA(1, null);
+    	    	ClassB testB = new ClassB(4, testA);
+        
+    	    	testA.setClassB(testB);
+        
+    	    	SimplTypesScope tScope = SimplTypesScope.get("classATScope", ClassA.class, ClassB.class);
+                DualBufferOutputStream outputStream = new DualBufferOutputStream();
+                
+    	    	TestingUtils.test(test, tScope, Format.XML);
+	    	TestingUtils.test(test, tScope, Format.JSON);
+    
+	    	SimplTypesScope.disableGraphSerialization();
+	}
+    //gRAPH CALLing graph serialization/deserialization.
+```
 In this example, if classA is called to be serialized first, the scalar 'x' will first be serialized, followed by classB. The object classB contains the scalar 'y', and an instance of ClassA, a composite type. S.IM.PL recognizes that this is the same instance of ClassA we were initially trying to serialize, so it instead puts a reference there to the original object, which allows us to serialize recursively referenced objects.
 			
 #### Collections
