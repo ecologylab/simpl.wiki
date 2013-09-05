@@ -28,10 +28,9 @@ S.IM.PL is important because it facilitates _communication_ across systems. It b
 
 *) markup of source documents with annotations specifies what classes and fields get specified how
 
-### Source and Target Languages (Fact check)
-Some languages are much easier for implementing S.IM.PL, and being treated as source languages (that is, where the objects exist originally before serialization). S.IM.PL serialization requires "source" languages to have support for reflection and annotations. Languages such as Java and C# fall within this category. Languages without such support are considered "target" languages. Target languages include Objective-C, Python, JavaScript, and C++.
+### Source and Target Languages
+Some languages are much easier for implementing S.IM.PL, and are categorized as "source" languages. S.IM.PL serialization requires "source" languages to have support for reflection and annotations. Languages such as Java and C# fall within this category. Languages without such support are considered "target" languages. Target languages include Objective-C, Python, JavaScript, and C++.
 New data types in a source language.
-
 
 Currently, S.IM.PL fully supports Java and C#, and contains limited or unreleased support for Python and Objective-C.
 
@@ -229,7 +228,34 @@ Before an object can be serialized, it must have a couple of features above and 
 -If the object to be serialized is a class, make certain it has a public parameter-less constructor.
 (Getter and setter methods for all fields?)
 
-#### Parsing (maybe show example?)
+#### Parsing Example
+
+A good example of a before/after serialization is detailed below:
+
+```java
+package simplTestCasesDeSerializationTest;
+//Included files omitted for brevity
+
+public class SimplCompositeDeSerializationTest {
+	
+	@Test
+	public void compositeDeSerializationTest() throws SIMPLTranslationException
+	{
+		Point p = new Point(1, -1);
+		Circle c = new Circle(3, p);
+		SimplTypesScope s = SimplTypesScope.get("circlescope", Point.class, Circle.class);
+		SimplTypesScope.enableGraphSerialization();
+		
+		DualBufferOutputStream outputStream = new DualBufferOutputStream();
+		SimplTypesScope.serialize(c, outputStream, Format.JSON);
+		
+		String result = outputStream.toString();
+		assertEquals("Serialized JSON string did not match expected", "{\"circle\":{\"radius\":\"3\",\"center\":{\"x\":\"1\",\"y\":\"-1\"}}}", result);
+		
+	}
+}
+
+```
 
 ### The Deserialization Process
 	
