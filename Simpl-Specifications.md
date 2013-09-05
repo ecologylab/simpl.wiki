@@ -12,6 +12,7 @@
 7. [The Deserialization Process][deserialization]
     1. [Establishing a SimplTypesScope][types_scope]  
     2. [The Deserialization Hook Strategy][deserialization_hook_strat]
+8. [Tutorials][tutorials]
 
 ###Introduction
 
@@ -252,14 +253,25 @@ public class SimplCompositeDeSerializationTest {
 		String result = outputStream.toString();
 		assertEquals("{\\"circle\\":{\\"radius\\":\\"3\\",\\"center\\":{\\"x\\":\\"1\\",\\"y\\":\\"-1\\"}}}", result);
 		
+                InputStream inputStream = new ByteArrayInputStream(outputStream.toByte());
+		
+		Object jsonObject = s.deserialize(inputStream,  (DeserializationHookStrategy) null, Format.JSON, null);
+		assertTrue(jsonObject instanceof Circle);
+		Circle jsonCircle = (Circle) jsonObject;
 	}
 }
 
 ```
 
-In this example we create objects 'p' and 'c' of types "Point" and "Circle" respectively. The Point constructor takes integers 'x' and 'y' coordinates as parameters, and the Circle constructor takes an integer 'radius' and a point 'center'. We add the related classes to a SimplTypesScope, which we name "circlescope", and then setup outputStream for serialization.
+In this example we create objects 'p' and 'c' of types "Point" and "Circle" respectively. The Point constructor takes integers 'x' and 'y' coordinates as parameters, and the Circle constructor takes an integer 'radius' and a point 'center'. We add the related classes to a SimplTypesScope (important for deserialization), which we name "circlescope", and then setup outputStream for serialization. We call the serialization function with the circle object, the output stream, and Format.JSON parameters, meaning we want the circle object serialized, and the string put into the outputStream object in JSON format.
 
-In this unit test, we show that nested composites serialize correctly. The output string is:
+In this unit test, we show that nested composites serialize correctly. The output string is: 
+
+    "{"circle":{"radius":"3","center":{"x":"1","y":"-1"}}}"
+
+Which is to say that this is a "circle" object, containing a field "radius" with value "3", and a field "center" which contains two other fields "x" and "y" and their respective values. Similarly, the string in XML format would be:
+
+    "<circle><radius>3</radius><center x="1" y="-1"/></circle>"
 
 ### The Deserialization Process
 	
@@ -277,7 +289,7 @@ POLYMORPHISM SUBSECTION
 Syntax highlighting Backcode wrapping
 Links to Tutorials
 
-
+###
 [dbal]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#dbal-overview "DBAL Overview"
 [supported_serialization_formats]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#supported-serialization-formats
 [supported_types]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#supported-types
