@@ -250,12 +250,16 @@ public class SimplCompositeDeSerializationTest {
 		SimplTypesScope.serialize(c, outputStream, Format.JSON);
 		
 		String result = outputStream.toString();
-		assertEquals("Serialized JSON string did not match expected", "{\"circle\":{\"radius\":\"3\",\"center\":{\"x\":\"1\",\"y\":\"-1\"}}}", result);
+		assertEquals("{\\"circle\\":{\\"radius\\":\\"3\\",\\"center\\":{\\"x\\":\\"1\\",\\"y\\":\\"-1\\"}}}", result);
 		
 	}
 }
 
 ```
+
+In this example we create objects 'p' and 'c' of types "Point" and "Circle" respectively. The Point constructor takes integers 'x' and 'y' coordinates as parameters, and the Circle constructor takes an integer 'radius' and a point 'center'. We add the related classes to a SimplTypesScope, which we name "circlescope", and then setup outputStream for serialization.
+
+In this unit test, we show that nested composites serialize correctly. The output string is:
 
 ### The Deserialization Process
 	
