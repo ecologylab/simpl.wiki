@@ -29,13 +29,12 @@ S.IM.PL is important because it facilitates _communication_ across systems. It b
 *) markup of source documents with annotations specifies what classes and fields get specified how
 
 ### Source and Target Languages (Fact check)
-Some languages are much easier for implementing S.IM.PL, and being treated as source languages (that is, where the objects exist originally before serialization). S.IM.PL serialization requires "source" languages to have support for reflection and annotations. Languages such as Java and C# fall within this category. Languages without such support are considered "target" languages, or languages to which data can be deserialized. Languages that fall within this category include Objective-C, Python, JavaScript, and C++.
+Some languages are much easier for implementing S.IM.PL, and being treated as source languages (that is, where the objects exist originally before serialization). S.IM.PL serialization requires "source" languages to have support for reflection and annotations. Languages such as Java and C# fall within this category. Languages without such support are considered "target" languages. Target languages include Objective-C, Python, JavaScript, and C++.
 New data types in a source language.
 
 
-Currently, S.IM.PL is implemented for the following source and target languages: [TO BE COMPLETED]
-Java, C#
-Unreleased: Python, Obj C
+Currently, S.IM.PL fully supports Java and C#, and contains limited or unreleased support for Python and Objective-C.
+
 ### DBAL overview	
 We use DBAL (or Data Binding Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly. The annotations are made available at runtime through reflection.
     
