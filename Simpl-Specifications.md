@@ -286,12 +286,52 @@ Deserialization Hook Strategies are optional additions to the deserialization pr
 
 ### Tutorials
 
+The following tutorials are available for S.IM.PL:
+[Check out Code and set up Development Environment][startup]
+[C Sharp .net Monomorphic][csharpdotnetmonomorphictutorial]
+[Java Objective C][]
+[Java Monomorphic][]
+[Java Polymorphic][]
+[Objective C Monomorphic][]
+[Tutorial: Cross Language Type System][]
+[Tutorial: A SIMPL Overview in CSharp][]
+[Tutorial: A SIMPL Overview in Java][]
+[Tutorial: Java to Objective C][]
+[Tutorial: Monomorphic CSharp][]
+[Tutorial: Monomorphic Java][]
+[Tutorial: Monomorphic Objective C][]
+[Tutorial: Polymorphic CSharp][] (Not done)
+[Tutorial: Polymorphic Java][]
+[Tutorial: Polymorphic Javascript][]
+[Tutorial: Polymorphic Objective C][]
+[Tutorial: The SIMPL Architecture Explained][]
+[Tutorial: Writing a SIMPL Translator][] 
+
 # TODO:
 POLYMORPHISM SUBSECTION
-Syntax highlighting Backcode wrapping
 Links to Tutorials
 
 ###
+
+[writingsimpltranslator]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Writing-a-S.IM.PL-Translator
+[tutsimplarchitecture]: https://github.com/ecologylab/simpl/wiki/Tutorial:-The-SIMPL-Architecture-Explained
+[tutobjcpolymorphic]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Polymorphic-Objective-C
+[tutjspolymorphic]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Polymorphic-Javascript
+[tutjavapolymorphic]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Polymorphic-Java
+[tutcsharppolymorphic]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Polymorphic-CSharp
+[tutobjcmonomorphic]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Monomorphic-Objective-C
+[tutjavamonomorphic]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Monomorphic-Java
+[tutcsharpmonomorphic]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Monomorphic-CSharp
+[tutjavatoobjc]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Java-to-Objective-C
+[tutjavasimploverview]: https://github.com/ecologylab/simpl/wiki/Tutorial:-From-Types-to-Descriptions-to-Formats,-and-Back-Again!-%28A-SIMPL-overview-in-Java%29
+[tutcsharpsimploverview]: https://github.com/ecologylab/simpl/wiki/Tutorial:-From-Types-to-Descriptions-to-Formats,-and-Back-Again!-%28A-SIMPL-overview-in-CSharp%29
+[crosslanguagetypesystem]: https://github.com/ecologylab/simpl/wiki/Tutorial:-Cross-Language-Type-System
+[objcmonomorphic]: https://github.com/ecologylab/simpl/wiki/objective-c-mono-morphic
+[javapolymorphic]: https://github.com/ecologylab/simpl/wiki/java-polymorphic
+[javamonomorphic]: https://github.com/ecologylab/simpl/wiki/java-mono-morphic
+[javatoobjc]: https://github.com/ecologylab/simpl/wiki/java---objective-c
+[startup]: https://github.com/ecologylab/simpl/wiki/Check-out-code-and-set-up-development-environment
+[csharpdotnetmonomorphictutorial]: https://github.com/ecologylab/simpl/wiki/C-Sharp-.net-Monomorphic
 [dbal]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#dbal-overview "DBAL Overview"
 [supported_serialization_formats]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#supported-serialization-formats
 [supported_types]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#supported-types
