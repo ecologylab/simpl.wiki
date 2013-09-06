@@ -284,6 +284,8 @@ A SimplTypesScope can easily be thought of as a set of DBAL annotated classes, t
 #### Deserialization Hook Strategy
 Deserialization Hook Strategies are optional additions to the deserialization process, which execute code before, during, or after deserialization (with the PreHook, InHook, and PostHook processes). A good example of when this might be needed, would be if after deserializing each in a series of objects, you wanted to add the objects to a database. The PostHook option would allow this functionality to be added by the user.
 
+### Tutorials
+
 # TODO:
 POLYMORPHISM SUBSECTION
 Syntax highlighting Backcode wrapping
