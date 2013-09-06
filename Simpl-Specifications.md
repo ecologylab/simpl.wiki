@@ -346,3 +346,4 @@ Links to Tutorials
 [scalarinfo]: https://github.com/ecologylab/simpl/blob/master/spec/scalar_types.md
 [intro]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#introduction
 [languages]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#source-and-target-languages-fact-check
+[tutorials]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#tutorials
