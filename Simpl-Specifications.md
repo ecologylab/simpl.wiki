@@ -68,39 +68,39 @@ DBAL annotations in a class should be added to your source code at the beginning
 These tags are required for a field to be recognized as de/serializable. They should be placed at the beginning of the declaration of the field. This allows S.IM.PL to detect which fields are important, and treat the appropriately.
 
 |Tag Name         | Purpose | Parameters |
-|:------------------:|:-------:|:------------|
-|@simpl_scalar     | Declares that a scalar-typed field should be de/serialized.| <None> |
+|:------------------:|:-------:|:------------:|
+|@simpl_scalar     | Declares that a scalar-typed field should be de/serialized.| None |
 |@simpl_composite [SIMPLClasses]/[SIMPLScope] <Polymorphic cases, new subsection> |         |             |
-|@simpl_collection( _["TagName"]_) |         |             |
-|@simpl_map        |         |             |
-|@simpl_inherit (important)|||
+|@simpl_collection( __"TagName"__) | Declares a monomorphic collection such as a List or ArrayList       | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the collection|
+|@simpl_map( __"TagName"__)  |         |             |
+|@simpl_inherit (important)| | |
 
 ##### Formatting Tags
 These tags allow fine-grained control over the serialization process by the user. Adding these tags to the beginning of a declaration allows control over a specific behavior during the de/serialization process.
 
 
-|Tag Name         | Purpose | Notes |
-|:---------------:|:-------:|:------------|
-|@simpl_wrap | Makes sure the field is serialized as a child of a parent object. In collections and composites, it determines whether the outer composite or the containing collection are serialized.|             |
-|@simpl_nowrap | The opposite of @simpl_wrap, this tag makes sure the field is not serialized as the child of a parent object.
+|Tag Name         | Purpose | Parameters |
+|:---------------:|:-------:|:------------:|
+|@simpl_wrap | Makes sure the field is serialized as a child of a parent object. In collections and composites, it determines whether the outer composite or the containing collection are serialized.| None |
+|@simpl_nowrap | The opposite of @simpl_wrap, this tag makes sure the field is not serialized as the child of a parent object. | None |
 |@simpl_scope | Allows dynamic specification of a polymorphic set of classes through a _type system scope_. | Requires, as a parameter, a unique identifier of a registered type system scope data structure.|
 |@simpl_classes | Statically specifies a set of classes to consider for an Object's _Type_ at runtime. |
-|@simpl_tag | allows the user to explicitly assign a tag name for a field or class.|
-|@simpl_format||
+|@simpl_tag | Allows the user to explicitly assign a tag name for a field or class.|
+|@simpl_format| | |
 |@simpl_other_tags|(multiple tags of this class/field. "simpl_tag" is primary, will always serialize to it. other_tags can be used only for deserialization. Like aliases. )|
 |@Hint||
-|@simpl_Hints (related to @Hint)||
+|@simpl_Hints({HintName {, HintName}}) | |
 
 #### Miscellaneous Tags
 
-|Tag Name         | Purpose | Notes |
-|:---------------:|:-------:|:------------|
-|simpl_composite_as_scalar||
-|simpl_descriptor-classes||
-|simpl_filter (can maybe take this out)||
-|simpl_inherit_parent_tag||
-|simpl_map_key_field||
-|simpl_use_equals_equals||
+|Tag Name         | Purpose | Parameters |
+|:---------------:|:-------:|:------------:|
+|@simpl_composite_as_scalar| | |
+|@simpl_descriptor-classes| | |
+|@simpl_filter (can maybe take this out)| | |
+|@simpl_inherit_parent_tag| | |
+|@simpl_map_key_field| | |
+|@simpl_use_equals_equals| | |
 
 ### Supported serialization formats
 Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex. If S.IM.PL support is extended to other programming languages, we strongly encourage support for at least JSON and XML, as that will allow interaction with current implementations of S.IM.PL.
@@ -121,8 +121,8 @@ Types we support as scalars are:
 - int, Integer; long, Long; short, Short; byte, Byte;
 - float, Float; double, Double;
 - Enumerated;
-- More Fundamentals
--
+
+More fundamentals:
 - String, String Builder; char, Char;
 - UUID
 - Date
@@ -130,14 +130,14 @@ Types we support as scalars are:
 - URL, ParsedURL;
 - File
 - Array Data as Scalar
-- 
+
 - Image
 - Binary Data
 
 		
 #### Composites
 "Composite" refers to any abstract data type, consisting of multiple fields, including scalars and even other composites.
-In object-oriented programming languages, such as C++, Java, and C#, composite programmer-made classes and fields. 
+In object-oriented programming languages, such as C++, Java, and C#, "composite" includes programmer-made classes and fields. 
 
 ##### Recursion and Self-Reference
 It is important to recognize that composite objects frequently contain other composites, scalars, and collections. This means that when a composite object is serialized, it must first serialize all of the contained types (and thus, must first serialize all of their contained types, and so on). All contained types will be recursively serialized starting with the innermost object.
@@ -258,6 +258,9 @@ public class SimplCompositeDeSerializationTest {
 		Object jsonObject = s.deserialize(inputStream,  (DeserializationHookStrategy) null, Format.JSON, null);
 		assertTrue(jsonObject instanceof Circle);
 		Circle jsonCircle = (Circle) jsonObject;
+                assertEquals(jsonCircle.getRadius(), c.getRadius());
+                assertEquals(jsonCircle.getCenter().getX(), c.getCenter().getX());
+                assertEquals(jsonCircle.getCenter().getY(), c.getCenter().getY());
 	}
 }
 
@@ -265,13 +268,15 @@ public class SimplCompositeDeSerializationTest {
 
 In this example we create objects 'p' and 'c' of types "Point" and "Circle" respectively. The Point constructor takes integers 'x' and 'y' coordinates as parameters, and the Circle constructor takes an integer 'radius' and a point 'center'. We add the related classes to a SimplTypesScope (important for deserialization), which we name "circlescope", and then setup outputStream for serialization. We call the serialization function with the circle object, the output stream, and Format.JSON parameters, meaning we want the circle object serialized, and the string put into the outputStream object in JSON format.
 
-In this unit test, we show that nested composites serialize correctly. The output string is: 
+In this unit test, we show that nested composites serialize correctly. The output string (without escape sequences) is: 
 
     "{"circle":{"radius":"3","center":{"x":"1","y":"-1"}}}"
 
 Which is to say that this is a "circle" object, containing a field "radius" with value "3", and a field "center" which contains two other fields "x" and "y" and their respective values. Similarly, the string in XML format would be:
 
     "<circle><radius>3</radius><center x="1" y="-1"/></circle>"
+
+Also shown is deserialization of the object using the SimplTypesScope, and assertion statements verifying the correctness of the output object.
 
 ### The Deserialization Process
 	
@@ -282,7 +287,7 @@ A SimplTypesScope can easily be thought of as a set of DBAL annotated classes, t
 
 
 #### Deserialization Hook Strategy
-Deserialization Hook Strategies are optional additions to the deserialization process, which execute code before, during, or after deserialization (with the PreHook, InHook, and PostHook processes). A good example of when this might be needed, would be if after deserializing each in a series of objects, you wanted to add the objects to a database. The PostHook option would allow this functionality to be added by the user.
+Deserialization Hook Strategies are optional additions to the deserialization process, which execute code before, during, or after deserialization (with the PreHook, InHook, and PostHook processes, respectively). A good example of when this might be needed, would be if after deserializing each in a series of objects, you wanted to add the objects to a database. The PostHook option would allow this functionality to be added by the user.
 
 ### Tutorials
 
