@@ -287,25 +287,44 @@ Deserialization Hook Strategies are optional additions to the deserialization pr
 ### Tutorials
 
 The following tutorials are available for S.IM.PL:
+
 [Check out Code and set up Development Environment][startup]
+
 [C Sharp .net Monomorphic][csharpdotnetmonomorphictutorial]
-[Java Objective C][]
+
+[Java Objective C][javatoobjc]
+
 [Java Monomorphic][javamonomorphic]
+
 [Java Polymorphic][javapolymorphic]
+
 [Objective C Monomorphic][objcmonomorphic]
+
 [Tutorial: Cross Language Type System][crosslanguagetypesystem]
+
 [Tutorial: A SIMPL Overview in CSharp][tutcsharpsimploverview]
+
 [Tutorial: A SIMPL Overview in Java][tutjavasimploverview]
+
 [Tutorial: Java to Objective C][tutjavatoobjc]
+
 [Tutorial: Monomorphic CSharp][tutcsharpmonomorphic]
+
 [Tutorial: Monomorphic Java][tutjavamonomorphic]
+
 [Tutorial: Monomorphic Objective C][tutobjcmonomorphic]
-[Tutorial: Polymorphic CSharp][] (Not done)
+
+[Tutorial: Polymorphic CSharp(Not done)]
+
 [Tutorial: Polymorphic Java][tutjavapolymorphic]
-[Tutorial: Polymorphic Javascript][tutjspolymorphicthere]
+
+[Tutorial: Polymorphic Javascript][tutjspolymorphic]
+
 [Tutorial: Polymorphic Objective C][tutobjcpolymorphic]
+
 [Tutorial: The SIMPL Architecture Explained][tutsimplarchitecture]
-[Tutorial: Writing a SIMPL Translator][] 
+
+[Tutorial: Writing a SIMPL Translator][writingsimpltranslator] 
 
 # TODO:
 POLYMORPHISM SUBSECTION
