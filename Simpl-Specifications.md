@@ -100,9 +100,9 @@ These tags allow fine-grained control over the serialization process by the user
 
 |Tag Name         | Purpose | Parameters |
 |:---------------:|:-------:|:------------:|
-|@simpl_composite_as_scalar| | |
-|@simpl_descriptor-classes| | |
-|@simpl_filter (can maybe take this out)| | |
+|@simpl_composite_as_scalar| Denotes a scalar field as a scalar value for a composite element. This annotation can also be used for other formats that do not support the representation of composite elements. | None |
+|@simpl_descriptor-classes|  |  |
+|@simpl_filter(regex = "Expression")| Uses a regular expression to filter out the data when translating from serialized representation. | Takes, as a parameter, a valid regular expression as a string. |
 |@simpl_inherit_parent_tag| | |
 |@simpl_map_key_field| | |
 |@simpl_use_equals_equals| | |
