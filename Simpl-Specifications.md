@@ -7,12 +7,16 @@ Tutorials
 1. [Introduction][intro]
 2. [Source and Target Languages][languages]
 3. [DBAL overview][dbal]
+    1. [General Tags][generaltags]
+    2. [Formatting Tags][formattingtags]
+    3. [Miscellaneous Tags][misctags]
 4. [Supported serialization formats][supported_serialization_formats]
 5. [Supported Types][supported_types]
     1. [Scalars][scalars]
     2. [Composites][composites]
+        1. [Recursion and Self Reference][recursion]
+        2. [Polymorphism][polymorphismsection]
     3. [Collections][collections]
-    4. [Polymorphism][polymorphismsection]
 6. [The Serialization Process][serialization_process]
     1. [Formatting Classes, Scalars, and Collections][formatting]
 7. [The Deserialization Process][deserialization]
@@ -70,7 +74,7 @@ DBAL annotations in a class should be added to your source code at the beginning
     }
 ```
 -TABLE OF ANNOTATIONS FOR QUICK REFERENCE 
-##### General Tags
+#### General Tags
 These tags are required for a field to be recognized as de/serializable. They should be placed at the beginning of the declaration of the field. This allows S.IM.PL to detect which fields are important, and treat the appropriately.
 
 |Tag Name         | Purpose | Parameters |
@@ -81,7 +85,7 @@ These tags are required for a field to be recognized as de/serializable. They sh
 |@simpl_map( __["TagName"]__)  | Declares a map structure for de/serialization | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the map |
 |@simpl_inherit | This tag dictates that a class should use the annotations associated with the parent class. Adding this implies that the parent class contains fields required for serialization. | None |
 
-##### Formatting Tags
+#### Formatting Tags
 These tags allow fine-grained control over the serialization process by the user. Adding these tags to the beginning of a declaration allows control over a specific behavior during the de/serialization process.
 
 
@@ -119,7 +123,7 @@ We split scalars up into three basic types: The Core, Extended, and Custom scala
 
 Core types are defined [here][coretypes].
 
-Types we support as scalars are:
+The most useful types we support as scalars are:
 
 - Primitives
 - boolean, Boolean;
@@ -127,7 +131,7 @@ Types we support as scalars are:
 - float, Float; double, Double;
 - Enumerated;
 
-More fundamentals:
+More fundamental scalars:
 - String, String Builder; char, Char;
 - UUID
 - Date
@@ -142,7 +146,7 @@ More fundamentals:
 		
 #### Composites
 "Composite" refers to any abstract data type, consisting of multiple fields, including scalars and even other composites.
-In object-oriented programming languages, such as C++, Java, and C#, "composite" includes programmer-made classes and fields. 
+In object-oriented programming languages, such as C++, Java, and C#, "composites" include programmer-made classes and fields. 
 
 ##### Recursion and Self-Reference
 It is important to recognize that composite objects frequently contain other composites, scalars, and collections. This means that when a composite object is serialized, it must first serialize all of the contained types (and thus, must first serialize all of their contained types, and so on). All contained types will be recursively serialized starting with the innermost object.
@@ -217,18 +221,20 @@ The example [above][dbal] showed a composite containing two scalars, but S.IM.PL
     //gRAPH CALLing graph serialization/deserialization.
 ```
 In this example, if classA is called to be serialized first, the scalar 'x' will first be serialized, followed by classB. The object classB contains the scalar 'y', and an instance of ClassA, a composite type. S.IM.PL recognizes that this is the same instance of ClassA we were initially trying to serialize, so it instead puts a reference there to the original object, which allows us to serialize recursively referenced objects.
-			
+		
+##### Polymorphism
+It is important to make special mention one of S.IM.PL's features with respect to Collections and Composites: Polymorphism. What this means for Collections is that they can contain many different classes of objects. For example, you could have a "Person" List, containing "Plumber", "Milkman", and "Student" objects, as long as they are children of the "Person" class. Alternatively, a class could have "Person" as a field, and you would want to consider subclasses of "Person" when de/serializing. Polymorphic composites and collections are treated slightly differently in S.IM.PL than their monomorphic counterparts, in that we must consider the _scope_ of classes that may be important. We must be sure to pair polymorphic collections and composites with annotations of @simpl_classes and @simpl_scope.
+	
 #### Collections
-"Collections" refers to any set of Scalar or Composite objects. Simpl supports monomorphic and polymorphic collections.
+"Collections" refers to any set of Scalar or Composite objects. Simpl supports monomorphic and polymorphic collections. Monomorphic collections use the 
+
+Some types of collections supported are below:
 
 - Arraylist (default Collection)
 - List<Class>
 - Hashmap (default Map)
 - HashmapArrayList
 - Scope
-
-#### Polymorphism
-It is important to make special mention one of S.IM.PL's features with respect to Collections and Composites: Polymorphism. What this means for Collections is that they can contain many different classes of objects. For example, you could have a "Person" List, containing "Plumber", "Milkman", and "Student" objects, as long as they are children of the "Person" class. Alternatively, a class could have "Person" as a field, and you would want to consider subclasses of "Person" when de/serializing. Polymorphic composites and collections are treated slightly differently in S.IM.PL than their monomorphic counterparts, in that we must consider the _scope_ of classes that may be important. We must be sure to pair polymorphic collections and composites with annotations of @simpl_classes and @simpl_scope.
 
 ### The Serialization Process
 		
@@ -377,3 +383,7 @@ The following tutorials are available for S.IM.PL:
 [languages]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#source-and-target-languages-fact-check
 [tutorials]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#tutorials
 [coretypes]: https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java 
+[generaltags]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#general-tags
+[formattingtags]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#formatting-tags
+[misctags]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#miscellaneous-tags
+[recursion]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#recursion-and-self-reference
