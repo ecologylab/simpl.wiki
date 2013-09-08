@@ -20,7 +20,7 @@ Tutorials
     2. [The Deserialization Hook Strategy][deserialization_hook_strat]
 8. [Tutorials][tutorials]
 
-###Introduction
+### Introduction
 
 S.IM.PL stands for Support for Information Mapping across Programming Languages. It is a system that allows developers to take persistent data in a language, serialize it into a string, and then deserialize the string into data in another language. The ability to do this greatly increases the useability of code across, and from, multiple systems. For example, a database of C++ objects might be difficult to use with Java, but with S.IM.PL, we can serialize the objects into formatted strings, and deserialize them in Java for portability. While it may be possible to manually reconstruct each object, the S.IM.PL approach is, well, simpler.
 
@@ -94,19 +94,18 @@ These tags allow fine-grained control over the serialization process by the user
 |@simpl_tag | Allows the user to explicitly assign a tag name for a field or class.| |
 |@simpl_format( __"Format RegEx"__)| Used in conjunction with @simpl_scalar. Enforces a format for the scalar with the regular expression parameter. | Takes a the Regular Expression as a string parameter. |
 |@simpl_other_tags|(multiple tags of this class/field. "simpl_tag" is primary, will always serialize to it. other_tags can be used only for deserialization. Like aliases. )|
-|@Hint| Used in declaration of a hint for use with @simpl_Hints | (NEED CONFIRMATION ON THIS)
-|@simpl_Hints({HintName {, HintName}}) |  |
+|@simpl_Hints(Hint.[Attribute]) | This annotation is used for fine-grained control over serialized representation. | Takes a "Hint." attribute that accepts the following values: Hint.XML_ATTRIBUTE, Hint.XML_LEAF, Hint.XML_LEAFCDATA, Hint.XML_TEXT, Hint.XML_TEXT_CDATA, or Hint.UNDEFINED.
 
 #### Miscellaneous Tags
 
 |Tag Name         | Purpose | Parameters |
 |:---------------:|:-------:|:------------:|
 |@simpl_composite_as_scalar| Denotes a scalar field as a scalar value for a composite element. This annotation can also be used for other formats that do not support the representation of composite elements. | None |
-|@simpl_descriptor-classes|  |  |
+|@simpl_descriptor_classes( __{[ClassDescriptor].class, [FieldDescriptor].class}__)| Sets the class descriptor and field descriptors for the annotated class.  | Takes two parameters, which are both class names. Typically "MetadataClassDescriptor.class" or "MetaMetadataClassDescriptor.class", and "MetadataFieldDescriptor.class" or "MetaMetadataClassDescriptor.class". |
 |@simpl_filter(regex = "Expression")| Uses a regular expression to filter out the data when translating from serialized representation. | Takes, as a parameter, a valid regular expression as a string. |
-|@simpl_inherit_parent_tag| | |
-|@simpl_map_key_field| | |
-|@simpl_use_equals_equals| | |
+|@simpl_inherit_parent_tag| A child class with this annotation is assigned the tag of the parent class. | None |
+|@simpl_map_key_field( __[String name]__)| Paired with @simpl_map, allows the user to name the map's key. | Takes a string, as a parameter, of the intended name of the key. |
+|@simpl_use_equals_equals| A class annotated with this can use "==" to test equivalence of objects.  | None |
 
 ### Supported serialization formats
 Currently we fully support JSON and XML as serialization formats. We also have limited support for Bibtex. If S.IM.PL support is extended to other programming languages, we strongly encourage support for at least JSON and XML, as that will allow interaction with current implementations of S.IM.PL.
@@ -118,7 +117,7 @@ When we say "scalars", we refer to basic and frequently used types in programmin
 
 We split scalars up into three basic types: The Core, Extended, and Custom scalars. The Core scalars are those that _at minimum_ must be included in any implementation of Simpl. Without the these implemented, Simpl will be missing, well, it's "core" functionality. 
 
-Core types are [https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java defined here].
+Core types are defined [here][coretypes].
 
 Types we support as scalars are:
 
@@ -377,3 +376,4 @@ The following tutorials are available for S.IM.PL:
 [intro]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#introduction
 [languages]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#source-and-target-languages-fact-check
 [tutorials]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#tutorials
+[coretypes]: https://github.com/ecologylab/simplJava/blob/master/simplCore/src/ecologylab/serialization/types/FundamentalTypes.java 
