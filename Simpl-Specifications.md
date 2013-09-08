@@ -77,8 +77,8 @@ These tags are required for a field to be recognized as de/serializable. They sh
 |:------------------:|:-------:|:------------:|
 |@simpl_scalar | Declares that a scalar-typed field should be de/serialized.| None |
 |@simpl_composite | Declares a field with a user-defined class type. | None |
-|@simpl_collection( __"TagName"__) | Declares a monomorphic collection such as a List or ArrayList       | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the collection|
-|@simpl_map( __"TagName"__)  | Declares a map structure for de/serialization | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the map |
+|@simpl_collection( __["TagName"]__) | Declares a monomorphic collection such as a List or ArrayList       | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the collection|
+|@simpl_map( __["TagName"]__)  | Declares a map structure for de/serialization | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the map |
 |@simpl_inherit | This tag dictates that a class should use the annotations associated with the parent class. Adding this implies that the parent class contains fields required for serialization. | None |
 
 ##### Formatting Tags
@@ -92,9 +92,9 @@ These tags allow fine-grained control over the serialization process by the user
 |@simpl_scope | Allows dynamic specification of a polymorphic set of classes through a _type system scope_. | Requires, as a parameter, a unique identifier of a registered type system scope data structure.|
 |@simpl_classes | Statically specifies a set of classes to consider for an Object's _Type_ at runtime. | |
 |@simpl_tag | Allows the user to explicitly assign a tag name for a field or class.| |
-|@simpl_format( __"Format RegEx"__)| Used in conjunction with @simpl_scalar. Enforces a format for the scalar with the regular expression parameter. | Takes a the Regular Expression as a string parameter. |
-|@simpl_other_tags|(multiple tags of this class/field. "simpl_tag" is primary, will always serialize to it. other_tags can be used only for deserialization. Like aliases. )|
-|@simpl_Hints(Hint.[Attribute]) | This annotation is used for fine-grained control over serialized representation. | Takes a "Hint." attribute that accepts the following values: Hint.XML_ATTRIBUTE, Hint.XML_LEAF, Hint.XML_LEAFCDATA, Hint.XML_TEXT, Hint.XML_TEXT_CDATA, or Hint.UNDEFINED.
+|@simpl_format( __["Format RegEx"]__)| Used in conjunction with @simpl_scalar. Enforces a format for the scalar with the regular expression parameter. | Takes a the Regular Expression as a string parameter. |
+|@simpl_other_tags( __[Tag Names]__)| Like @simpl_tag, which will always serialize to the given parameter tag, @simpl_other_tags can be used only for deserialization, and the tags in the parameter are treated like aliases. | As a parameter, this annotation takes either a single tag name (Like "regex_split") or a series of tag names (like "{"field_name", "described_class_name"}"). All of these tag names will be treated as aliases. If more than one tag is added, surround the set with braces and comma-separate the tags.
+|@simpl_Hints( __Hint.[Attribute]__) | This annotation is used for fine-grained control over serialized representation. | Takes a "Hint." attribute that accepts the following values: Hint.XML_ATTRIBUTE, Hint.XML_LEAF, Hint.XML_LEAFCDATA, Hint.XML_TEXT, Hint.XML_TEXT_CDATA, or Hint.UNDEFINED.
 
 #### Miscellaneous Tags
 
@@ -102,7 +102,7 @@ These tags allow fine-grained control over the serialization process by the user
 |:---------------:|:-------:|:------------:|
 |@simpl_composite_as_scalar| Denotes a scalar field as a scalar value for a composite element. This annotation can also be used for other formats that do not support the representation of composite elements. | None |
 |@simpl_descriptor_classes( __{[ClassDescriptor].class, [FieldDescriptor].class}__)| Sets the class descriptor and field descriptors for the annotated class.  | Takes two parameters, which are both class names. Typically "MetadataClassDescriptor.class" or "MetaMetadataClassDescriptor.class", and "MetadataFieldDescriptor.class" or "MetaMetadataClassDescriptor.class". |
-|@simpl_filter(regex = "Expression")| Uses a regular expression to filter out the data when translating from serialized representation. | Takes, as a parameter, a valid regular expression as a string. |
+|@simpl_filter( __[regex = "Expression"]__)| Uses a regular expression to filter out the data when translating from serialized representation. | Takes, as a parameter, a valid regular expression as a string. |
 |@simpl_inherit_parent_tag| A child class with this annotation is assigned the tag of the parent class. | None |
 |@simpl_map_key_field( __[String name]__)| Paired with @simpl_map, allows the user to name the map's key. | Takes a string, as a parameter, of the intended name of the key. |
 |@simpl_use_equals_equals| A class annotated with this can use "==" to test equivalence of objects.  | None |
