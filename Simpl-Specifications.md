@@ -12,7 +12,7 @@ Tutorials
     1. [Scalars][scalars]
     2. [Composites][composites]
     3. [Collections][collections]
-    4. [Polymorphism][]
+    4. [Polymorphism][polymorphismsection]
 6. [The Serialization Process][serialization_process]
     1. [Formatting Classes, Scalars, and Collections][formatting]
 7. [The Deserialization Process][deserialization]
@@ -371,6 +371,7 @@ The following tutorials are available for S.IM.PL:
 [formatting]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#format-classes-collections-and-scalar-types
 [types_scope]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#establishing-simpltypesscope
 [deserialization_hook_strat]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#deserialization-hook-strategy
+[polymorphism]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#polymorphism
 [deserialization]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#the-deserialization-process
 [scalarinfo]: https://github.com/ecologylab/simpl/blob/master/spec/scalar_types.md
 [intro]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#introduction
