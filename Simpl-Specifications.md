@@ -69,11 +69,11 @@ These tags are required for a field to be recognized as de/serializable. They sh
 
 |Tag Name         | Purpose | Parameters |
 |:------------------:|:-------:|:------------:|
-|@simpl_scalar     | Declares that a scalar-typed field should be de/serialized.| None |
-|@simpl_composite [SIMPLClasses]/[SIMPLScope] <Polymorphic cases, new subsection> |         |             |
+|@simpl_scalar | Declares that a scalar-typed field should be de/serialized.| None |
+|@simpl_composite | Declares a field with a user-defined class type. | None |
 |@simpl_collection( __"TagName"__) | Declares a monomorphic collection such as a List or ArrayList       | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the collection|
-|@simpl_map( __"TagName"__)  |         |             |
-|@simpl_inherit (important)| | |
+|@simpl_map( __"TagName"__)  | Declares a map structure for de/serialization | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the map |
+|@simpl_inherit | This tag dictates that a class should use the tags associated with the parent class | None |
 
 ##### Formatting Tags
 These tags allow fine-grained control over the serialization process by the user. Adding these tags to the beginning of a declaration allows control over a specific behavior during the de/serialization process.
@@ -84,9 +84,9 @@ These tags allow fine-grained control over the serialization process by the user
 |@simpl_wrap | Makes sure the field is serialized as a child of a parent object. In collections and composites, it determines whether the outer composite or the containing collection are serialized.| None |
 |@simpl_nowrap | The opposite of @simpl_wrap, this tag makes sure the field is not serialized as the child of a parent object. | None |
 |@simpl_scope | Allows dynamic specification of a polymorphic set of classes through a _type system scope_. | Requires, as a parameter, a unique identifier of a registered type system scope data structure.|
-|@simpl_classes | Statically specifies a set of classes to consider for an Object's _Type_ at runtime. |
-|@simpl_tag | Allows the user to explicitly assign a tag name for a field or class.|
-|@simpl_format| | |
+|@simpl_classes | Statically specifies a set of classes to consider for an Object's _Type_ at runtime. | |
+|@simpl_tag | Allows the user to explicitly assign a tag name for a field or class.| |
+|@simpl_format( __"Format RegEx"__)| Used in conjunction with @simpl_scalar. Enforces a format for the scalar with the regular expression parameter. | Takes a the Regular Expression as a string parameter. |
 |@simpl_other_tags|(multiple tags of this class/field. "simpl_tag" is primary, will always serialize to it. other_tags can be used only for deserialization. Like aliases. )|
 |@Hint||
 |@simpl_Hints({HintName {, HintName}}) | |
