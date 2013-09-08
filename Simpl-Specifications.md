@@ -1,3 +1,8 @@
+Finish Annotations
+Polymorphism Subsection
+Table of Contents
+Tutorials
+
 ### Table of Contents
 1. [Introduction][intro]
 2. [Source and Target Languages][languages]
@@ -73,7 +78,7 @@ These tags are required for a field to be recognized as de/serializable. They sh
 |@simpl_composite | Declares a field with a user-defined class type. | None |
 |@simpl_collection( __"TagName"__) | Declares a monomorphic collection such as a List or ArrayList       | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the collection|
 |@simpl_map( __"TagName"__)  | Declares a map structure for de/serialization | Takes "TagName" as a parameter, which is a user-given string used as an identifier for the map |
-|@simpl_inherit | This tag dictates that a class should use the tags associated with the parent class | None |
+|@simpl_inherit | This tag dictates that a class should use the annotations associated with the parent class. Adding this implies that the parent class contains fields required for serialization. | None |
 
 ##### Formatting Tags
 These tags allow fine-grained control over the serialization process by the user. Adding these tags to the beginning of a declaration allows control over a specific behavior during the de/serialization process.
@@ -88,8 +93,8 @@ These tags allow fine-grained control over the serialization process by the user
 |@simpl_tag | Allows the user to explicitly assign a tag name for a field or class.| |
 |@simpl_format( __"Format RegEx"__)| Used in conjunction with @simpl_scalar. Enforces a format for the scalar with the regular expression parameter. | Takes a the Regular Expression as a string parameter. |
 |@simpl_other_tags|(multiple tags of this class/field. "simpl_tag" is primary, will always serialize to it. other_tags can be used only for deserialization. Like aliases. )|
-|@Hint||
-|@simpl_Hints({HintName {, HintName}}) | |
+|@Hint| Used in declaration of a hint for use with @simpl_Hints | (NEED CONFIRMATION ON THIS)
+|@simpl_Hints({HintName {, HintName}}) |  |
 
 #### Miscellaneous Tags
 
@@ -330,10 +335,6 @@ The following tutorials are available for S.IM.PL:
 [Tutorial: The SIMPL Architecture Explained][tutsimplarchitecture]
 
 [Tutorial: Writing a SIMPL Translator][writingsimpltranslator] 
-
-# TODO:
-POLYMORPHISM SUBSECTION
-Links to Tutorials
 
 ###
 
