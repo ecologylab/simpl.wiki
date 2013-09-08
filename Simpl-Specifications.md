@@ -371,7 +371,7 @@ The following tutorials are available for S.IM.PL:
 [formatting]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#format-classes-collections-and-scalar-types
 [types_scope]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#establishing-simpltypesscope
 [deserialization_hook_strat]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#deserialization-hook-strategy
-[polymorphism]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#polymorphism
+[polymorphismsection]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#polymorphism
 [deserialization]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#the-deserialization-process
 [scalarinfo]: https://github.com/ecologylab/simpl/blob/master/spec/scalar_types.md
 [intro]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#introduction
