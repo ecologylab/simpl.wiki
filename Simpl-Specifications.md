@@ -12,6 +12,7 @@ Tutorials
     1. [Scalars][scalars]
     2. [Composites][composites]
     3. [Collections][collections]
+    4. [Polymorphism][]
 6. [The Serialization Process][serialization_process]
     1. [Formatting Classes, Scalars, and Collections][formatting]
 7. [The Deserialization Process][deserialization]
@@ -226,6 +227,9 @@ In this example, if classA is called to be serialized first, the scalar 'x' will
 - Hashmap (default Map)
 - HashmapArrayList
 - Scope
+
+#### Polymorphism
+It is important to make special mention one of S.IM.PL's features with respect to Collections and Composites: Polymorphism. What this means for Collections is that they can contain many different classes of objects. For example, you could have a "Person" List, containing "Plumber", "Milkman", and "Student" objects, as long as they are children of the "Person" class. Alternatively, a class could have "Person" as a field, and you would want to consider subclasses of "Person" when de/serializing. Polymorphic composites and collections are treated slightly differently in S.IM.PL than their monomorphic counterparts, in that we must consider the _scope_ of classes that may be important. We must be sure to pair polymorphic collections and composites with annotations of @simpl_classes and @simpl_scope.
 
 ### The Serialization Process
 		
