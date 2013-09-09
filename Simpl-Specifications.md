@@ -1,7 +1,3 @@
-Finish Annotations
-Polymorphism Subsection
-Table of Contents
-Tutorials
 
 ### Table of Contents
 1. [Introduction][intro]
