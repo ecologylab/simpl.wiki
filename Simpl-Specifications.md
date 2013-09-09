@@ -30,15 +30,6 @@ S.IM.PL stands for Support for Information Mapping across Programming Languages.
 
 S.IM.PL is important because it facilitates _communication_ across systems. It breaks barriers between programming languages that could greatly hinder development for projects. Moreover, it is consistent, in that an identical object which is part of a class across two languages with the same name, fields, etc. should serialize from both languages into the same string, and deserialize into a copy of the original object. 
 
-*) cross-language type system
-         + generation of object type declarations in multiple languages
-         + consistent serialization of objects works across languages
-
-*) multi-format serialization
-       + fine grained control
-
-*) markup of source documents with annotations specifies what classes and fields get specified how
-
 ### Source and Target Languages
 Some languages are much easier for implementing S.IM.PL, and are categorized as "source" languages. S.IM.PL serialization requires "source" languages to have support for reflection and annotations. Languages such as Java and C# fall within this category. Languages without such support are considered "target" languages. Target languages include Objective-C, Python, JavaScript, and C++.
 New data types in a source language.
@@ -46,7 +37,7 @@ New data types in a source language.
 Currently, S.IM.PL fully supports Java and C#, and contains limited or unreleased support for Python and Objective-C.
 
 ### DBAL overview	
-We use DBAL (or Data Binding Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated, through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly. The annotations are made available at runtime through reflection.
+We use DBAL (or Data Binding Annotation Language) to denote classes, fields, etc. SIMPL that S.IM.PL will recognize and incorporate into its type system. These are the classes and fields that you want propagated through serialization and data structure definitions. Any type which you intend to serialize or deserialize must be annotated accordingly. In addition, DBAL annotations are important for specifying _how_ a class or field is de/serialized. S.IM.PL supports a range of fine-grained control of the de/serialization process through DBAL. The annotations are made available at runtime through reflection.
     
 DBAL annotations in a class should be added to your source code at the beginning of any field declaration that you want to SIMPL to utilize. The example below shows a very basic composite object, containing two scalar objects (scalarA and scalarB) which must be annotated with "@simpl_scalar" before S.IM.PL will recognize them as S.IM.PL objects and serialize/deserialize them with the parent object.
 ```java
@@ -73,9 +64,11 @@ DBAL annotations in a class should be added to your source code at the beginning
 	    }
     }
 ```
--TABLE OF ANNOTATIONS FOR QUICK REFERENCE 
+
 #### General Tags
 These tags are required for a field to be recognized as de/serializable. They should be placed at the beginning of the declaration of the field. This allows S.IM.PL to detect which fields are important, and treat the appropriately.
+
+##### __Annotation Quick Reference Table__
 
 |Tag Name         | Purpose | Parameters |
 |:------------------:|:-------:|:------------:|
@@ -88,6 +81,7 @@ These tags are required for a field to be recognized as de/serializable. They sh
 #### Formatting Tags
 These tags allow fine-grained control over the serialization process by the user. Adding these tags to the beginning of a declaration allows control over a specific behavior during the de/serialization process.
 
+##### __Annotation Quick Reference Table__
 
 |Tag Name         | Purpose | Parameters |
 |:---------------:|:-------:|:------------:|
@@ -101,6 +95,10 @@ These tags allow fine-grained control over the serialization process by the user
 |@simpl_Hints( __Hint.[Attribute]__) | This annotation is used for fine-grained control over serialized representation. | Takes a "Hint." attribute that accepts the following values: Hint.XML_ATTRIBUTE, Hint.XML_LEAF, Hint.XML_LEAFCDATA, Hint.XML_TEXT, Hint.XML_TEXT_CDATA, or Hint.UNDEFINED.
 
 #### Miscellaneous Tags
+
+These are tags that do not fit into the above categories, but are still important for control over the de/serialization process.
+
+##### __Annotation Quick Reference Table__
 
 |Tag Name         | Purpose | Parameters |
 |:---------------:|:-------:|:------------:|
@@ -224,9 +222,11 @@ In this example, if classA is called to be serialized first, the scalar 'x' will
 		
 ##### Polymorphism
 It is important to make special mention one of S.IM.PL's features with respect to Collections and Composites: Polymorphism. What this means for Collections is that they can contain many different classes of objects. For example, you could have a "Person" List, containing "Plumber", "Milkman", and "Student" objects, as long as they are children of the "Person" class. Alternatively, a class could have "Person" as a field, and you would want to consider subclasses of "Person" when de/serializing. Polymorphic composites and collections are treated slightly differently in S.IM.PL than their monomorphic counterparts, in that we must consider the _scope_ of classes that may be important. We must be sure to pair polymorphic collections and composites with annotations of @simpl_classes and @simpl_scope.
+
+For more examples, and further information regarding polymorphism in a particular language, see the [tutorial][tutorials] section.
 	
 #### Collections
-"Collections" refers to any set of Scalar or Composite objects. Simpl supports monomorphic and polymorphic collections. Monomorphic collections use the 
+"Collections" refers to any set of Scalar or Composite objects that is not a part of a user-defined class or type. Collections are typically types that are commonly supported by programming languages. This category also include the "Scope" type, which is important for S.IM.PL itself. Simpl supports monomorphic and polymorphic collections, as well as recursive and self-referencing collections. For more information on recursive and self-referencing collections and composites, or polymorphic collections and composites, see the [Recursion and Self-Reference][recursion] and [Polymorphism][polymorphism] subsections under Composite Types, as both apply here as well. 
 
 Some types of collections supported are below:
 
@@ -387,3 +387,4 @@ The following tutorials are available for S.IM.PL:
 [formattingtags]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#formatting-tags
 [misctags]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#miscellaneous-tags
 [recursion]: https://github.com/ecologylab/simpl/wiki/Simpl-Specifications#recursion-and-self-reference
+[annotationqrt]: https://github.com/ecologylab/simpl/wiki/_preview#annotation-quick-reference-table
